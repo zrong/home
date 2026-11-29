@@ -1,0 +1,75 @@
+{{- $src := "" -}}
+{{- $bvid := "" -}}
+{{- $youtube := "" -}}
+{{- $title := "视频演示" -}}
+{{- $caption := "" -}}
+{{- $poster := "" -}}
+{{- $loop := false -}}
+{{- $autoplay := false -}}
+{{- $muted := false -}}
+{{- if .IsNamedParams -}}
+  {{- $src = .Get "src" | default "" -}}
+  {{- $bvid = .Get "bvid" | default "" -}}
+  {{- $youtube = .Get "youtube" | default "" -}}
+  {{- $title = .Get "title" | default "视频演示" -}}
+  {{- $caption = .Get "caption" | default "" -}}
+  {{- $poster = .Get "poster" | default "" -}}
+  {{- $loop = eq (printf "%v" (.Get "loop" | default false)) "true" -}}
+  {{- $autoplay = eq (printf "%v" (.Get "autoplay" | default false)) "true" -}}
+  {{- $muted = eq (printf "%v" (.Get "muted" | default false)) "true" -}}
+{{- else -}}
+  {{- $arg := .Get 0 | default "" -}}
+  {{- if or (strings.HasPrefix $arg "http://") (strings.HasPrefix $arg "https://") (strings.HasPrefix $arg "/") -}}
+    {{- $src = $arg -}}
+  {{- else if strings.HasPrefix $arg "BV" -}}
+    {{- $bvid = $arg -}}
+  {{- else if $arg -}}
+    {{- $youtube = $arg -}}
+  {{- end -}}
+  {{- with .Get 1 }}{{ $title = . }}{{ end -}}
+{{- end -}}
+
+{{- if or $src $bvid $youtube -}}
+<figure class="video-embed">
+  {{- if $src -}}
+  <video
+    controls
+    playsinline
+    preload="metadata"
+    {{ with $poster }}poster="{{ . }}"{{ end }}
+    {{ if or $loop $autoplay }}autoplay muted{{ else if $muted }}muted{{ end }}
+    {{ if $loop }}loop{{ end }}
+    aria-label="{{ $title }}"
+  >
+    <source src="{{ $src }}">
+    你的浏览器暂不支持 HTML5 视频播放，可直接打开 <a href="{{ $src }}">视频文件</a>。
+  </video>
+  {{- else if $bvid -}}
+  <div class="video-embed-frame">
+    <iframe
+      src="https://player.bilibili.com/player.html?bvid={{ $bvid }}&page=1&high_quality=1&danmaku=0&autoplay=0"
+      title="{{ $title }}"
+      scrolling="no"
+      frameborder="0"
+      allow="fullscreen"
+      allowfullscreen
+      loading="lazy"
+    ></iframe>
+  </div>
+  {{- else if $youtube -}}
+  <div class="video-embed-frame">
+    <iframe
+      src="https://www.youtube.com/embed/{{ $youtube }}?controls=1&rel=0"
+      title="{{ $title }}"
+      frameborder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen
+      loading="lazy"
+    ></iframe>
+  </div>
+  {{- end -}}
+  {{- with $caption }}
+  <figcaption class="video-embed-caption">{{ . }}</figcaption>
+  {{- end }}
+</figure>
+{{- end -}}

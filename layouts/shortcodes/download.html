@@ -1,0 +1,18 @@
+{{- $ids := slice -}}
+{{- range $.Params -}}
+  {{- $val := strings.TrimSpace (printf "%v" .) -}}
+  {{- if $val -}}
+    {{- $ids = $ids | append $val -}}
+  {{- end -}}
+{{- end -}}
+{{- if gt (len $ids) 0 -}}
+<aid-download
+  ids="{{ delimit $ids "," }}"
+  r="{{ .Site.Params.aidRegion | default 1 }}"
+  fmt-file-num="%s 个文件"
+  fmt-hit-num="已下载 %s 次"
+  open
+>
+  <span slot="summary">下载（{{ len $ids }} 个文件）</span>
+</aid-download>
+{{- end -}}
