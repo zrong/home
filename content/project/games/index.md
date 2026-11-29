@@ -5,10 +5,11 @@ joplin_id = "dd94ec7aada24cac886fe8172b29a966"
 source_url = "https://zengrong.net/project/games/"
 lastmod = "2026-11-21T11:57:22.605000+08:00"
 description = "曾老师经历的游戏项目，试玩和相关视频。"
+weight = 3
 
 [menu.main]
 parent = "projects"
-weight = 1
+weight = 3
 
 [joplin_resources]
 ":/40d0473402ab4663a30cf68d119b2e5c" = "/94710c7b64997f3b6d8d569b12285598-3be7259951.png"
