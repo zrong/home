@@ -1,9 +1,127 @@
 {{ define "main" }}
 <main id="main-article" class="project-page">
   <article class="project-content">
-    <p><a href="{{ .Parent.RelPermalink }}">返回项目列表</a></p>
+    <p class="project-back"><a href="{{ .Parent.RelPermalink }}">← 返回项目列表</a></p>
+    {{- with .Params.product }}
+    <header class="product-hero">
+      <div class="product-hero-top">
+        {{- with .icon }}
+        <img class="product-hero-icon" src="{{ . }}" alt="{{ $.Title }} 图标" width="84" height="84">
+        {{- end }}
+        <div class="product-hero-info">
+          <div class="product-hero-heading">
+            <h1>{{ $.Title }}</h1>
+            {{- with .version }}
+            <span class="tag is-dark">v{{ . }}</span>
+            {{- end }}
+          </div>
+          {{- with .tagline }}
+          <p class="product-hero-tagline">{{ . }}</p>
+          {{- end }}
+          {{- with .badges }}
+          <div class="product-hero-badges">
+            {{- range . }}
+            <span class="product-badge">{{ . }}</span>
+            {{- end }}
+          </div>
+          {{- end }}
+        </div>
+      </div>
+
+      {{- $dlId := printf "%v" (.aid_download_id | default "") | strings.TrimSpace -}}
+      {{- $dlR := .aid_download_r | default ($.Site.Params.aidRegion | default 1) -}}
+      <div class="product-hero-actions">
+        {{- if and $dlId (ne $dlId "0") }}
+        <a
+          class="product-download-btn"
+          id="product-download-btn"
+          data-dl-id="{{ $dlId }}"
+          data-dl-r="{{ $dlR }}"
+          href="{{ if hugo.IsProduction }}{{ $.Site.Params.aidBase | default "https://aid.zengrong.net" }}{{ else }}http://localhost:8000{{ end }}/api/download/get?r={{ $dlR }}&dl_id={{ $dlId }}"
+        >
+          {{ .download_label | default (printf "免费下载 %s" $.Title) }}
+        </a>
+        {{- else }}
+        <span class="product-download-btn is-pending" aria-disabled="true">
+          {{ .download_pending_label | default "即将开放下载" }}
+        </span>
+        {{- end }}
+        <div class="product-hero-meta" id="product-download-meta">
+          {{- $parts := slice -}}
+          {{- with .version }}{{ $parts = $parts | append (printf "v%s" .) }}{{ end -}}
+          {{- with .size }}{{ $parts = $parts | append . }}{{ end -}}
+          {{- with .system }}{{ $parts = $parts | append . }}{{ end -}}
+          {{ delimit $parts " · " }}
+        </div>
+      </div>
+
+      {{- with .quick_links }}
+      <nav class="product-hero-links" aria-label="页面快捷入口">
+        {{- range . }}
+        <a href="{{ .href }}">{{ .label }}</a>
+        {{- end }}
+      </nav>
+      {{- end }}
+    </header>
+    {{- else }}
     <h1>{{ .Title }}</h1>
+    {{- end }}
+
     {{ .Content }}
+
+    {{- if .Params.comments }}
+    {{ partial "messageboard.html" . }}
+    {{- end }}
   </article>
 </main>
+
+{{- with .Params.product }}
+{{- $dlId := printf "%v" (.aid_download_id | default "") | strings.TrimSpace -}}
+{{- if and $dlId (ne $dlId "0") }}
+<script>
+(function () {
+  const btn = document.getElementById('product-download-btn');
+  const meta = document.getElementById('product-download-meta');
+  if (!btn || !meta) return;
+  const aidBase = window.AID_BASE || 'https://aid.zengrong.net';
+  const dlId = btn.dataset.dlId;
+  const dlR = btn.dataset.dlR || String(window.AID_R ?? 1);
+  btn.href = `${aidBase}/api/download/get?r=${encodeURIComponent(dlR)}&dl_id=${encodeURIComponent(dlId)}`;
+
+  function formatBytes(bytes) {
+    if (!Number.isFinite(bytes) || bytes <= 0) return '';
+    const units = ['B', 'KB', 'MB', 'GB'];
+    let value = bytes;
+    let idx = 0;
+    while (value >= 1024 && idx < units.length - 1) {
+      value /= 1024;
+      idx += 1;
+    }
+    return `${value.toFixed(idx === 0 ? 0 : 1)} ${units[idx]}`;
+  }
+
+  fetch(`${aidBase}/api/download/list?r=${encodeURIComponent(dlR)}&dl_id=${encodeURIComponent(dlId)}`)
+    .then(res => (res.ok ? res.json() : Promise.reject(new Error(res.statusText))))
+    .then(items => {
+      if (!Array.isArray(items) || items.length === 0) return;
+      const item = items[0];
+      const parts = [];
+      {{- with .version }}
+      parts.push({{ printf "v%s" . | jsonify | safeJS }});
+      {{- end }}
+      const sizeText = formatBytes(Number(item.size));
+      if (sizeText) parts.push(sizeText);
+      {{- with .system }}
+      parts.push({{ . | jsonify | safeJS }});
+      {{- end }}
+      if (Number.isFinite(Number(item.hit))) {
+        parts.push(`已下载 ${Number(item.hit)} 次`);
+      }
+      if (parts.length > 0) meta.textContent = parts.join(' · ');
+    })
+    .catch(() => {});
+})();
+</script>
+{{- end }}
+{{- end }}
 {{ end }}
