@@ -1,7 +1,7 @@
-<nav class="navbar{{ if not .IsHome }} is-fixed-top{{ end }}" role="navigation" aria-label="main navigation">
+<nav class="navbar{{ if not .IsHome }} is-fixed-top{{ end }}" role="navigation" aria-label="{{ partial "ui.html" "主导航" }}">
   <div class="navbar-brand">
     {{ if not .IsHome }}
-    <a class="navbar-item navbar-home-link" href="/">
+    <a class="navbar-item navbar-home-link" href="{{ site.Home.RelPermalink }}">
       <img class="avatar avatar-small" src="{{ .Site.Params.avatar }}" alt="avatar">
       <span>ZRONG's HOME</span>
     </a>
@@ -12,33 +12,36 @@
       {{ range .Site.Menus.main }}
       {{ if .HasChildren }}
       <div class="navbar-group">
-        <a class="navbar-item" href="{{ .URL }}">{{ .Name }}</a>
-        <button class="navbar-submenu-toggle" aria-label="展开{{ .Name }}子菜单" aria-expanded="false" aria-controls="nav-{{ .Identifier }}">
+        <a class="navbar-item" href="{{ partial "menu-url.html" . }}">{{ partial "ui.html" .Name }}</a>
+        <button class="navbar-submenu-toggle" aria-label="{{ printf (partial "ui.html" "展开%s子菜单") (partial "ui.html" .Name) }}" aria-expanded="false" aria-controls="nav-{{ .Identifier }}">
           <span aria-hidden="true">⌄</span>
         </button>
         <div class="navbar-dropdown" id="nav-{{ .Identifier }}" hidden>
           {{ range .Children }}
-          <a class="navbar-item" href="{{ .URL }}">{{ .Name }}</a>
+          <a class="navbar-item" href="{{ partial "menu-url.html" . }}">{{ partial "ui.html" .Name }}</a>
           {{ end }}
         </div>
       </div>
       {{ else }}
-      <a class="navbar-item" href="{{ .URL }}"{{ if strings.HasPrefix .URL "http" }} target="_blank"{{ end }}>{{ .Name }}</a>
+      <a class="navbar-item" href="{{ partial "menu-url.html" . }}"{{ if strings.HasPrefix .URL "http" }} target="_blank"{{ end }}>{{ partial "ui.html" .Name }}</a>
       {{ end }}
       {{ end }}
     </div>
   </div>
   <div class="navbar-tools">
-    <button class="vp-search-btn" id="search-btn" title="搜索 (⌘K)">
+    {{ range .Translations }}
+    <a class="language-switch" href="{{ .RelPermalink }}" lang="{{ .Language.Locale }}" hreflang="{{ .Language.Locale }}" data-set-language="{{ .Language.Lang }}">{{ .Language.Label }}</a>
+    {{ end }}
+    <button class="vp-search-btn" id="search-btn" title="{{ partial "ui.html" "搜索" }} (⌘K)">
       <span class="vp-icon vpi-search"></span>
-      <span class="vp-search-text">搜索</span>
+      <span class="vp-search-text">{{ partial "ui.html" "搜索" }}</span>
       <span class="vp-search-keys">
         <kbd class="vp-key-cmd">⌘</kbd>
         <kbd class="vp-key-ctrl">Ctrl</kbd>
         <kbd>K</kbd>
       </span>
     </button>
-    <button class="vp-switch" id="theme-toggle" role="switch" aria-checked="false" title="切换明暗模式">
+    <button class="vp-switch" id="theme-toggle" role="switch" aria-checked="false" title="{{ partial "ui.html" "切换明暗模式" }}">
       <span class="vp-switch-check">
         <span class="vp-switch-icon">
           <span class="vp-icon vpi-sun sun"></span>
@@ -46,7 +49,7 @@
         </span>
       </span>
     </button>
-    <button class="navbar-burger" id="nav-burger" aria-label="menu" aria-expanded="false">
+    <button class="navbar-burger" id="nav-burger" aria-label="{{ partial "ui.html" "菜单" }}" aria-expanded="false">
       <span aria-hidden="true"></span>
       <span aria-hidden="true"></span>
       <span aria-hidden="true"></span>
@@ -60,19 +63,19 @@
   <div class="nav-screen-container">
     <div class="nav-screen-menu">
       {{ range .Site.Menus.main }}
-      <a class="nav-screen-link" href="{{ .URL }}"{{ if strings.HasPrefix .URL "http" }} target="_blank"{{ end }}>{{ .Name }}</a>
+      <a class="nav-screen-link" href="{{ partial "menu-url.html" . }}"{{ if strings.HasPrefix .URL "http" }} target="_blank"{{ end }}>{{ partial "ui.html" .Name }}</a>
       {{ if .HasChildren }}
       <div class="nav-screen-children">
         {{ range .Children }}
-        <a class="nav-screen-link" href="{{ .URL }}">{{ .Name }}</a>
+        <a class="nav-screen-link" href="{{ partial "menu-url.html" . }}">{{ partial "ui.html" .Name }}</a>
         {{ end }}
       </div>
       {{ end }}
       {{ end }}
     </div>
     <div class="nav-screen-footer">
-      <span class="nav-screen-footer-label">外观</span>
-      <button class="vp-switch nav-screen-theme-toggle" id="nav-screen-theme-toggle" role="switch" aria-checked="false" title="切换明暗模式">
+      <span class="nav-screen-footer-label">{{ partial "ui.html" "外观" }}</span>
+      <button class="vp-switch nav-screen-theme-toggle" id="nav-screen-theme-toggle" role="switch" aria-checked="false" title="{{ partial "ui.html" "切换明暗模式" }}">
         <span class="vp-switch-check">
           <span class="vp-switch-icon">
             <span class="vp-icon vpi-sun sun"></span>

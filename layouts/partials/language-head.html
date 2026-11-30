@@ -1,0 +1,32 @@
+{{- if .Params.fallback }}
+  <meta name="robots" content="noindex,follow">
+  {{ range .Translations }}<link rel="canonical" href="{{ .Permalink }}">{{ end }}
+{{- else }}
+  <link rel="canonical" href="{{ .Permalink }}">
+  {{ range .AllTranslations }}{{ if not .Params.fallback }}
+    <link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">
+  {{ end }}{{ end }}
+{{- end }}
+{{ if and .IsHome (eq .Language.Lang "zh-cn") }}
+  <script>
+    try {
+      if (location.pathname === '/' && new URLSearchParams(location.search).get('lang') !== 'zh-cn' && localStorage.getItem('home-language') === 'en') {
+        location.replace('/en/' + location.search + location.hash);
+      }
+    } catch {}
+  </script>
+{{ end }}
+{{ if eq .Language.Lang "en" }}
+  {{ $labels := resources.FromString "js/en-labels.js" (printf "window.homeLabels = %s;" (hugo.Data.ui_en | jsonify)) | fingerprint }}
+  <script src="{{ $labels.RelPermalink }}" integrity="{{ $labels.Data.Integrity }}"></script>
+  {{ $results := dict }}
+  {{ range .Site.RegularPages }}
+    {{ $entry := dict "url" .RelPermalink }}
+    {{ if not .Params.fallback }}{{ $entry = merge $entry (dict "title" .Title "description" .Description) }}{{ end }}
+    {{ range .Translations }}{{ $results = merge $results (dict .Permalink $entry) }}{{ end }}
+  {{ end }}
+  <script type="application/json" id="aid-search-translations">{{ $results | jsonify | safeJS }}</script>
+{{ end }}
+<script>
+  window.homeText = label => window.homeLabels?.[label] ?? label;
+</script>

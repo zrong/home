@@ -1,7 +1,7 @@
 {{- with .Page.TableOfContents -}}
-<aside class="article-toc" aria-label="目录">
+<aside class="article-toc" aria-label="{{ partial "ui.html" "目录" }}">
   <details class="article-toc-details">
-    <summary class="article-toc-title">目录</summary>
+    <summary class="article-toc-title">{{ partial "ui.html" "目录" }}</summary>
     {{ . }}
   </details>
 </aside>

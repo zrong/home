@@ -1,5 +1,5 @@
 {{ define "main" }}
 <main class="search-page">
-  <aid-search-page r="-1" css-url="/css/aid-search.css" placeholder="搜索（博客 + 主页）..."></aid-search-page>
+  <aid-search-page r="-1" lang="{{ site.Language.Lang }}" css-url="/css/aid-search.css" placeholder="{{ partial "ui.html" "搜索（博客 + 主页）..." }}"></aid-search-page>
 </main>
 {{ end }}

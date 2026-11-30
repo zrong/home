@@ -1,0 +1,6 @@
+{{- if .Params.fallback -}}
+  <p class="content-language-note">This page is available in Chinese.</p>
+  <div lang="zh-CN">{{ .Content }}</div>
+{{- else -}}
+  {{ .Content }}
+{{- end -}}

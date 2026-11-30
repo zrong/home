@@ -1,0 +1,17 @@
+{{- $href := .Destination -}}
+{{- $url := urls.Parse $href -}}
+{{- if and (eq site.Language.Lang "en") (in (slice "" "http" "https") $url.Scheme) (or (not $url.Host) (eq $url.Host "zengrong.net")) $url.Path (ne ($url.Query.Get "lang") "zh-cn") -}}
+  {{- $target := $url.Path -}}
+  {{- if not (hasPrefix $target "/") -}}
+    {{- $target = path.Join (strings.TrimPrefix "/en" .Page.RelPermalink) $target -}}
+  {{- end -}}
+  {{- with hugo.Sites.Default.GetPage $target -}}
+    {{- range .Translations -}}
+      {{- if eq .Language.Lang "en" -}}
+        {{- $href = printf "%s%s%s" .RelPermalink (cond (ne $url.RawQuery "") (printf "?%s" $url.RawQuery) "") (cond (ne $url.Fragment "") (printf "#%s" $url.Fragment) "") -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+<a href="{{ $href }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text }}</a>
+{{- "" -}}

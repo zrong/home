@@ -1,0 +1,5 @@
+{{- $text := . -}}
+{{- if eq site.Language.Lang "en" -}}
+  {{- with index hugo.Data.ui_en $text -}}{{- $text = . -}}{{- end -}}
+{{- end -}}
+{{- return $text -}}

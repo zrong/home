@@ -1,12 +1,12 @@
 {{ define "main" }}
 <main id="main-article" class="project-page">
   <article class="project-content">
-    <p class="project-back"><a href="{{ .Parent.RelPermalink }}">← 返回项目列表</a></p>
+    <p class="project-back"><a href="{{ .Parent.RelPermalink }}">{{ partial "ui.html" "← 返回项目列表" }}</a></p>
     {{- with .Params.product }}
     <header class="product-hero">
       <div class="product-hero-top">
         {{- with .icon }}
-        <img class="product-hero-icon" src="{{ . }}" alt="{{ $.Title }} 图标" width="84" height="84">
+        <img class="product-hero-icon" src="{{ . }}" alt="{{ $.Title }} {{ partial "ui.html" "图标" }}" width="84" height="84">
         {{- end }}
         <div class="product-hero-info">
           <div class="product-hero-heading">
@@ -39,11 +39,11 @@
           data-dl-r="{{ $dlR }}"
           href="{{ if hugo.IsProduction }}{{ $.Site.Params.aidBase | default "https://aid.zengrong.net" }}{{ else }}http://localhost:8000{{ end }}/api/download/get?r={{ $dlR }}&dl_id={{ $dlId }}"
         >
-          {{ .download_label | default (printf "免费下载 %s" $.Title) }}
+          {{ .download_label | default (printf (partial "ui.html" "免费下载 %s") $.Title) }}
         </a>
         {{- else }}
         <span class="product-download-btn is-pending" aria-disabled="true">
-          {{ .download_pending_label | default "即将开放下载" }}
+          {{ .download_pending_label | default (partial "ui.html" "即将开放下载") }}
         </span>
         {{- end }}
         <div class="product-hero-meta" id="product-download-meta">
@@ -56,7 +56,7 @@
       </div>
 
       {{- with .quick_links }}
-      <nav class="product-hero-links" aria-label="页面快捷入口">
+      <nav class="product-hero-links" aria-label="{{ partial "ui.html" "页面快捷入口" }}">
         {{- range . }}
         <a href="{{ .href }}">{{ .label }}</a>
         {{- end }}
@@ -67,7 +67,7 @@
     <h1>{{ .Title }}</h1>
     {{- end }}
 
-    {{- $content := .Content -}}
+    {{- $content := partial "translated-content.html" . -}}
     {{- if and .Params.product .Params.product.feature_grid -}}
       {{- $content = $content | replaceRE `(?s)(<h3\b[^>]*>.*?</h3>)\s*<p>(<img\b[^>]*src="[^"]+\.svg"[^>]*>)</p>\s*(<p>.*?</p>)` `<div class="product-feature-grid"><section class="product-feature-card"><div class="product-feature-icon">$2</div>$1$3</section></div>` -}}
       {{- $content = $content | replaceRE `</div>\s*<div class="product-feature-grid">` `` -}}
@@ -120,7 +120,7 @@
       parts.push({{ . | jsonify | safeJS }});
       {{- end }}
       if (Number.isFinite(Number(item.hit))) {
-        parts.push(`已下载 ${Number(item.hit)} 次`);
+        parts.push(window.homeText("已下载 %s 次").replace("%s", Number(item.hit)));
       }
       if (parts.length > 0) meta.textContent = parts.join(' · ');
     })

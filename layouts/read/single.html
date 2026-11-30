@@ -3,17 +3,18 @@
 {{ $data := index hugo.Data.reading $year }}
 <main id="main-article">
   <h1>{{ .Title }}</h1>
-  <p><a href="/read/">← 返回阅读列表</a></p>
+  <p><a href="{{ "read/" | relLangURL }}">{{ partial "ui.html" "← 返回阅读列表" }}</a></p>
   <hr>
+  {{ if .Params.fallback }}<p class="content-language-note">This page is available in Chinese.</p>{{ end }}
   <div class="table-scroll">
     <table>
       <thead>
         <tr>
-          <th>编号</th>
-          <th>书名</th>
-          <th>开始</th>
-          <th>结束</th>
-          {{ if eq $year "2019" }}<th>方式</th>{{ else }}<th>评分</th>{{ end }}
+          <th>{{ partial "ui.html" "编号" }}</th>
+          <th>{{ partial "ui.html" "书名" }}</th>
+          <th>{{ partial "ui.html" "开始" }}</th>
+          <th>{{ partial "ui.html" "结束" }}</th>
+          {{ if eq $year "2019" }}<th>{{ partial "ui.html" "方式" }}</th>{{ else }}<th>{{ partial "ui.html" "评分" }}</th>{{ end }}
         </tr>
       </thead>
       <tbody>

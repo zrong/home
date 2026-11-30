@@ -3,7 +3,7 @@
   <h1>{{ .Title }}</h1>
   <hr>
   <section>
-    {{ .Content }}
+    {{ partial "translated-content.html" . }}
   </section>
 </main>
 {{ end }}

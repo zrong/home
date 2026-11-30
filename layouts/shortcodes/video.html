@@ -1,7 +1,7 @@
 {{- $src := "" -}}
 {{- $bvid := "" -}}
 {{- $youtube := "" -}}
-{{- $title := "视频演示" -}}
+{{- $title := partial "ui.html" "视频演示" -}}
 {{- $caption := "" -}}
 {{- $poster := "" -}}
 {{- $loop := false -}}
@@ -11,7 +11,7 @@
   {{- $src = .Get "src" | default "" -}}
   {{- $bvid = .Get "bvid" | default "" -}}
   {{- $youtube = .Get "youtube" | default "" -}}
-  {{- $title = .Get "title" | default "视频演示" -}}
+  {{- $title = .Get "title" | default (partial "ui.html" "视频演示") -}}
   {{- $caption = .Get "caption" | default "" -}}
   {{- $poster = .Get "poster" | default "" -}}
   {{- $loop = eq (printf "%v" (.Get "loop" | default false)) "true" -}}
@@ -57,7 +57,7 @@
     {{- range $tracks }}
     <track kind="subtitles" src="{{ .src }}" srclang="{{ .lang }}" label="{{ .label }}"{{ if hasPrefix $.Page.Language.Lang .lang }} default{{ end }}>
     {{- end }}
-    你的浏览器暂不支持 HTML5 视频播放，可直接打开 <a href="{{ $src }}">视频文件</a>。
+    {{ partial "ui.html" "你的浏览器暂不支持 HTML5 视频播放，可直接打开" }} <a href="{{ $src }}">{{ partial "ui.html" "视频文件" }}</a>。
   </video>
   {{- else if $bvid -}}
   <div class="video-embed-frame">

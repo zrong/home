@@ -1,7 +1,8 @@
 {{ define "main" }}
 <main id="main-article">
-  <h1>推荐</h1>
+  <h1>{{ partial "ui.html" "推荐" }}</h1>
   <hr>
+  {{ if .Params.fallback }}<p class="content-language-note">This page is available in Chinese.</p>{{ end }}
   {{ range hugo.Data.recommend.groups }}
   <div class="recommend-group">
     <div class="recommend-group-header">

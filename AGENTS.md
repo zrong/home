@@ -77,3 +77,9 @@ just deploy
 # 仅推送索引
 just push-index
 ```
+
+## 中英文页面
+
+中文源稿在 `content/`，英文译文在 `content-english/` 下使用同一相对路径。未译页通过英文 Hugo 内容适配器读取中文原稿，保留英文导航并排除收录。Markdown 中普通 Home 内链随当前语言跳转；需要始终打开中文时，在链接上写 `?lang=zh-cn`。界面英文对照表位于 `data/ui_en.json`。
+
+中文与英文留言共享中文页面路径。搜索索引以中文 slug 合并两种语言的实际内容，英文界面使用译文标题、简介和链接。修改索引后用已授权的 `just push-index` 刷新 Home 分区。翻译与复核流程见 homesite skill。

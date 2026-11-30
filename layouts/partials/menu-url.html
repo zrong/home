@@ -1,0 +1,7 @@
+{{- $url := .URL -}}
+{{- if .Page -}}
+  {{- $url = .Page.RelPermalink -}}
+{{- else if hasPrefix $url "/" -}}
+  {{- $url = relLangURL (strings.TrimPrefix "/" $url) -}}
+{{- end -}}
+{{- return $url -}}

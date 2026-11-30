@@ -1,17 +1,14 @@
-{{- $pages := where .Site.RegularPages "Params.search_exclude" "ne" true -}}
-[
-  {{- range $i, $p := $pages -}}
-  {{- if $i }},{{ end -}}
-  {
-    "slug":        {{ $p.File.ContentBaseName | jsonify }},
-    "url":         {{ $p.Permalink | jsonify }},
-    "date":        {{ $p.Date.Format "2006-01-02" | jsonify }},
-    "lastmod":     {{ $p.Lastmod.Format "2006-01-02T15:04:05Z07:00" | jsonify }},
-    "title":       {{ $p.Title | jsonify }},
-    "description": {{ $p.Description | jsonify }},
-    "categories":  [],
-    "tags":        [],
-    "content":     {{ $p.Plain | jsonify }}
-  }
+{{- $records := slice -}}
+{{- range where hugo.Sites.Default.RegularPages "Params.search_exclude" "ne" true -}}
+  {{- $body := .Plain -}}
+  {{- $revision := slice (.Lastmod.Format "2006-01-02T15:04:05Z07:00") -}}
+  {{- range where .Translations "Params.fallback" "ne" true -}}
+    {{- $body = printf "%s\n%s\n%s\n%s" $body .Title .Description .Plain -}}
+    {{- $revision = $revision | append (crypto.SHA256 (printf "%s\n%s\n%s" .Title .Description .Plain)) -}}
   {{- end -}}
-]
+  {{- $records = $records | append (dict
+    "slug" .File.ContentBaseName "url" .Permalink "date" (.Date.Format "2006-01-02")
+    "lastmod" (delimit $revision "+")
+    "title" .Title "description" .Description "categories" slice "tags" slice "content" $body) -}}
+{{- end -}}
+{{ $records | jsonify }}

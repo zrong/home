@@ -5,7 +5,14 @@ document.addEventListener('DOMContentLoaded', function () {
   document.documentElement.classList.toggle('non-mac', !isMac);
 
   const searchBtn = document.getElementById('search-btn');
-  if (searchBtn) searchBtn.title = `搜索 (${isMac ? '⌘K' : 'Ctrl+K'})`;
+  if (searchBtn) searchBtn.title = `${window.homeText("搜索")} (${isMac ? '⌘K' : 'Ctrl+K'})`;
+
+  for (const link of document.querySelectorAll('[data-set-language]')) {
+    link.addEventListener('click', () => {
+      try { localStorage.setItem('home-language', link.dataset.setLanguage); } catch {}
+    });
+    link.href += location.search + location.hash;
+  }
 
   // ----- 导航子菜单（主链接访问页面，悬停整个菜单组展开子菜单）-----
   const navGroups = document.querySelectorAll('.navbar-group');

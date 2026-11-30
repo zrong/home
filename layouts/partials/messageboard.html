@@ -1,4 +1,4 @@
-{{- $mbTitle := .Params.commentsTitle | default "评论" -}}
+{{- $mbTitle := partial "ui.html" (.Params.commentsTitle | default "评论") -}}
 <!-- 留言板 -->
 <section class="mb-section" id="comments">
   <h3 id="mb-title">{{ $mbTitle }}</h3>
@@ -6,16 +6,16 @@
   <div class="mb-form">
     <div id="mb-reply-hint" class="mb-form-reply-hint">
       <span id="mb-reply-hint-text"></span>
-      <button class="mb-form-reply-cancel" id="mb-cancel-reply" type="button">取消回复</button>
+      <button class="mb-form-reply-cancel" id="mb-cancel-reply" type="button">{{ partial "ui.html" "取消回复" }}</button>
     </div>
     <div class="mb-fields">
-      <input id="mb-author" class="mb-field" type="text" placeholder="昵称（可选）">
-      <input id="mb-email" class="mb-field" type="email" placeholder="邮箱（可选）">
-      <input id="mb-website" class="mb-field" type="url" placeholder="网站（可选）">
+      <input id="mb-author" class="mb-field" type="text" placeholder="{{ partial "ui.html" "昵称（可选）" }}">
+      <input id="mb-email" class="mb-field" type="email" placeholder="{{ partial "ui.html" "邮箱（可选）" }}">
+      <input id="mb-website" class="mb-field" type="url" placeholder="{{ partial "ui.html" "网站（可选）" }}">
     </div>
-    <textarea id="mb-text" class="mb-textarea" placeholder="请输入至少 3 个字。" minlength="3"></textarea>
+    <textarea id="mb-text" class="mb-textarea" placeholder="{{ partial "ui.html" "请输入至少 3 个字。" }}" minlength="3"></textarea>
     <div class="mb-form-footer">
-      <button id="mb-submit" class="mb-submit" type="button">提交</button>
+      <button id="mb-submit" class="mb-submit" type="button">{{ partial "ui.html" "提交" }}</button>
       <span id="mb-msg" class="mb-msg"></span>
     </div>
   </div>
@@ -25,7 +25,7 @@
 (function () {
   const AID    = window.AID_BASE || 'https://aid.zengrong.net';
   const R      = window.AID_R ?? 0;
-  const URI    = {{ .RelPermalink | jsonify | safeJS }};
+  const URI    = {{ (strings.TrimPrefix "/en" .RelPermalink) | jsonify | safeJS }};
   const TITLE  = encodeURIComponent({{ .Title | jsonify | safeJS }});
   const LABEL  = {{ $mbTitle | jsonify | safeJS }};
 
@@ -49,15 +49,15 @@
   function formatTime(ts) {
     if (!ts || ts === '0') return '';
     const d = new Date(parseInt(ts, 10) * 1000);
-    return d.toLocaleDateString('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit' });
+    return d.toLocaleDateString(document.documentElement.lang, { year: 'numeric', month: '2-digit', day: '2-digit' });
   }
 
   function renderItem(mb, isChild) {
     const authorHtml = mb.website
-      ? `<a href="${mb.website}" target="_blank" rel="nofollow">${mb.author || '匿名'}</a>`
-      : (mb.author || '匿名');
+      ? `<a href="${mb.website}" target="_blank" rel="nofollow">${mb.author || window.homeText('匿名')}</a>`
+      : (mb.author || window.homeText('匿名'));
     const pending = mb.status !== 1
-      ? `<span class="mb-pending">待审核</span>` : '';
+      ? `<span class="mb-pending">{{ partial "ui.html" "待审核" }}</span>` : '';
     const childClass = isChild ? ' is-child' : '';
     let html = `
       <div class="mb-item${childClass}" data-tid="${mb.mb_tid}">
@@ -70,7 +70,7 @@
           </div>
           <div class="mb-text">${mb.text}</div>
           <div class="mb-actions">
-            <button class="mb-reply-btn" type="button" data-tid="${mb.mb_tid}" data-author="${mb.author || '匿名'}">回复</button>
+            <button class="mb-reply-btn" type="button" data-tid="${mb.mb_tid}" data-author="${mb.author || window.homeText('匿名')}">{{ partial "ui.html" "回复" }}</button>
           </div>
         </div>
       </div>`;
@@ -81,30 +81,30 @@
   }
 
   function loadComments() {
-    listEl.innerHTML = '<div class="mb-empty">加载中…</div>';
+    listEl.innerHTML = '<div class="mb-empty">{{ partial "ui.html" "加载中…" }}</div>';
     fetch(`${AID}/api/messageboard/list?uri=${encodeURIComponent(URI)}&title=${TITLE}&r=${R}`)
       .then(r => r.json())
       .then(data => {
         mbPid = data.mb_pid;
         const total = data.message.total || 0;
-        titleEl.textContent = total > 0 ? `${total} 条评论` : LABEL;
+        titleEl.textContent = total > 0 ? `${total} ${window.homeText("条评论")}` : LABEL;
         const replies = data.message.reply || [];
         if (replies.length === 0) {
-          listEl.innerHTML = '<div class="mb-empty">暂无评论，来留下第一条吧。</div>';
+          listEl.innerHTML = '<div class="mb-empty">{{ partial "ui.html" "暂无评论，来留下第一条吧。" }}</div>';
           return;
         }
         listEl.innerHTML = replies.map(mb => renderItem(mb, false)).join('');
         listEl.querySelectorAll('.mb-reply-btn').forEach(btn => {
           btn.addEventListener('click', () => {
             replyTo = parseInt(btn.dataset.tid, 10);
-            hintText.textContent = `回复 ${btn.dataset.author}`;
+            hintText.textContent = `${window.homeText("回复")} ${btn.dataset.author}`;
             hintEl.classList.add('is-active');
             document.getElementById('mb-text').focus();
           });
         });
       })
       .catch(() => {
-        listEl.innerHTML = '<div class="mb-empty">评论加载失败。</div>';
+        listEl.innerHTML = '<div class="mb-empty">{{ partial "ui.html" "评论加载失败。" }}</div>';
       });
   }
 
@@ -117,17 +117,17 @@
     const text = document.getElementById('mb-text').value.trim();
     if (text.length < 3) {
       msgEl.className = 'mb-msg is-error';
-      msgEl.textContent = '请输入至少 3 个字。';
+      msgEl.textContent = window.homeText('请输入至少 3 个字。');
       return;
     }
     if (mbPid === 0) {
       msgEl.className = 'mb-msg is-error';
-      msgEl.textContent = '页面尚未就绪，请稍后再试。';
+      msgEl.textContent = window.homeText('页面尚未就绪，请稍后再试。');
       return;
     }
     submitEl.disabled = true;
     msgEl.className = 'mb-msg';
-    msgEl.textContent = '提交中…';
+    msgEl.textContent = window.homeText('提交中…');
     const body = {
       mb_pid:  mbPid,
       parent:  replyTo,
@@ -147,20 +147,20 @@
         submitEl.disabled = false;
         if (data.detail) {
           msgEl.className = 'mb-msg is-error';
-          msgEl.textContent = data.detail;
+          msgEl.textContent = document.documentElement.lang === 'en' ? window.homeText('提交失败，请稍后再试。') : data.detail;
           return;
         }
         document.getElementById('mb-text').value = '';
         replyTo = 0;
         hintEl.classList.remove('is-active');
         msgEl.className = 'mb-msg';
-        msgEl.textContent = '已提交，待审核后显示。';
+        msgEl.textContent = window.homeText('已提交，待审核后显示。');
         loadComments();
       })
       .catch(err => {
         submitEl.disabled = false;
         msgEl.className = 'mb-msg is-error';
-        msgEl.textContent = '提交失败，请稍后再试。';
+        msgEl.textContent = window.homeText('提交失败，请稍后再试。');
         console.error('[mb] POST failed:', err);
       });
   });

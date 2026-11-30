@@ -1,19 +1,19 @@
 {{ define "main" }}
 <main id="main-article">
-  <h1>阅读</h1>
+  <h1>{{ partial "ui.html" "阅读" }}</h1>
   <hr>
   {{ range hugo.Data.reading_stats.years }}
   <div class="reading-year">
     <h3>{{ .year }}</h3>
     <div class="reading-stats">
-      {{ with .plan }}<span class="tags-addons"><span class="tag is-success">计划</span><span class="tag is-dark">{{ . }} 本</span></span>{{ end }}
-      {{ with .total }}<span class="tags-addons"><span class="tag is-info">总数</span><span class="tag is-dark">{{ . }} 本</span></span>{{ end }}
-      {{ with .listen }}<span class="tags-addons"><span class="tag is-info">听</span><span class="tag is-dark">{{ . }} 本</span></span>{{ end }}
-      {{ with .read }}<span class="tags-addons"><span class="tag is-info">读</span><span class="tag is-dark">{{ . }} 本</span></span>{{ end }}
-      {{ with .intensive }}<span class="tags-addons"><span class="tag is-info">精读</span><span class="tag is-dark">{{ . }} 本</span></span>{{ end }}
-      {{ with .note }}<span class="tags-addons"><span class="tag is-warning">笔记</span><span class="tag is-dark">{{ . }} 篇</span></span>{{ end }}
+      {{ with .plan }}<span class="tags-addons"><span class="tag is-success">{{ partial "ui.html" "计划" }}</span><span class="tag is-dark">{{ . }} {{ partial "ui.html" "本" }}</span></span>{{ end }}
+      {{ with .total }}<span class="tags-addons"><span class="tag is-info">{{ partial "ui.html" "总数" }}</span><span class="tag is-dark">{{ . }} {{ partial "ui.html" "本" }}</span></span>{{ end }}
+      {{ with .listen }}<span class="tags-addons"><span class="tag is-info">{{ partial "ui.html" "听" }}</span><span class="tag is-dark">{{ . }} {{ partial "ui.html" "本" }}</span></span>{{ end }}
+      {{ with .read }}<span class="tags-addons"><span class="tag is-info">{{ partial "ui.html" "读" }}</span><span class="tag is-dark">{{ . }} {{ partial "ui.html" "本" }}</span></span>{{ end }}
+      {{ with .intensive }}<span class="tags-addons"><span class="tag is-info">{{ partial "ui.html" "精读" }}</span><span class="tag is-dark">{{ . }} {{ partial "ui.html" "本" }}</span></span>{{ end }}
+      {{ with .note }}<span class="tags-addons"><span class="tag is-warning">{{ partial "ui.html" "笔记" }}</span><span class="tag is-dark">{{ . }} {{ partial "ui.html" "篇" }}</span></span>{{ end }}
     </div>
-    <a class="reading-detail-link" href="/read/{{ .year }}/">详情 →</a>
+    <a class="reading-detail-link" href="{{ printf "read/%v/" .year | relLangURL }}">{{ partial "ui.html" "详情 →" }}</a>
   </div>
   {{ end }}
 </main>

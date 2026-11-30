@@ -1,0 +1,19 @@
+{{/* 为尚无译文的页面生成英文界面，直接使用中文原稿。 */}}
+{{ range resources.Match "chinese-pages/**.md" }}
+  {{ $file := strings.TrimPrefix "chinese-pages/" (strings.TrimPrefix "/" .Name) }}
+  {{ if and (ne $file "_index.md") (not (fileExists (path.Join "content-english" $file))) }}
+    {{ $parts := findRESubmatch "(?s)^(?:\\+\\+\\+|---)\\r?\\n(.*?)\\r?\\n(?:\\+\\+\\+|---)\\r?\\n?(.*)$" .Content 1 }}
+    {{ $match := index $parts 0 }}
+    {{ $fm := transform.Unmarshal (index $match 1) }}
+    {{ $path := replaceRE "(^|/)(_?index)\\.md$" "" $file | strings.TrimSuffix ".md" }}
+    {{ $kind := cond (eq (path.Base $file) "_index.md") "section" "page" }}
+    {{ $page := dict "type" (index (split $path "/") 0) "path" $path "sitemap" (dict "disable" true) "kind" $kind "title" $fm.title
+        "params" (merge $fm (dict "fallback" true))
+        "content" (dict "mediaType" "text/markdown" "value" (index $match 2)) }}
+    {{ range $key := slice "description" "type" "layout" "weight" "menu" "draft" }}
+      {{ with index $fm $key }}{{ $page = merge $page (dict $key .) }}{{ end }}
+    {{ end }}
+    {{ with $fm.url }}{{ $page = merge $page (dict "url" (printf "/en%s" .)) }}{{ end }}
+    {{ $.AddPage $page }}
+  {{ end }}
+{{ end }}

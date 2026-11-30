@@ -1,11 +1,11 @@
 {{ define "main" }}
 <div class="home-page">
   <div class="home-container">
-    <a href="/"><img class="avatar" src="{{ .Site.Params.avatar }}" alt="avatar" style="width:120px;height:120px;"></a>
+    <a href="{{ site.Home.RelPermalink }}"><img class="avatar" src="{{ .Site.Params.avatar }}" alt="avatar" style="width:120px;height:120px;"></a>
     <h1 id="index-header-title">ZRONG's HOME</h1>
     <ul class="home-nav">
       {{ range .Site.Menus.main }}
-      <li><a href="{{ .URL }}"{{ if strings.HasPrefix .URL "http" }} target="_blank"{{ end }}>{{ .Name }}</a></li>
+      <li><a href="{{ partial "menu-url.html" . }}"{{ if strings.HasPrefix .URL "http" }} target="_blank"{{ end }}>{{ partial "ui.html" .Name }}</a></li>
       {{ end }}
     </ul>
   </div>

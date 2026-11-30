@@ -166,11 +166,12 @@ ul { padding-left: 1.5rem; }
   .navbar { flex-wrap: nowrap; height: 52px; padding: 0 1rem; }
   .navbar-menu { display: none; }
   .navbar-burger { display: flex; }
-  .vp-search-text, .vp-search-keys { display: none; }
+  .vp-search-btn .vp-search-text,
+  .vp-search-btn .vp-search-keys { display: none; }
   .vp-search-btn { border: none !important; background: none !important; padding: 0.5rem; height: auto; }
 }
 
-@media (max-width: 360px) {
+@media (max-width: 440px) {
   .navbar-home-link span { display: none; }
 }
 
@@ -572,10 +573,10 @@ footer img { vertical-align: middle; margin-bottom: 0.5rem; }
   color: var(--text-muted);
   background: var(--bg);
 }
-.vp-key-cmd  { display: none; }
-.vp-key-ctrl { display: none; }
-.mac .vp-key-cmd      { display: inline-flex; }
-.non-mac .vp-key-ctrl { display: inline-flex; }
+.vp-search-keys .vp-key-cmd,
+.vp-search-keys .vp-key-ctrl { display: none; }
+.mac .vp-search-keys .vp-key-cmd { display: inline-flex; }
+.non-mac .vp-search-keys .vp-key-ctrl { display: inline-flex; }
 
 /* ===== 主题切换开关（VitePress 风格） ===== */
 .vp-switch {
@@ -1069,3 +1070,7 @@ footer img { vertical-align: middle; margin-bottom: 0.5rem; }
     gap: 1.5rem;
   }
 }
+
+.language-switch { color: inherit; white-space: nowrap; font-size: .875rem; }
+.content-language-note { font-size: .9rem; opacity: .8; }
+.navbar:has(.navbar-burger[aria-expanded="true"]) { z-index: 1000; }
