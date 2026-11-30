@@ -1,0 +1,203 @@
++++
+title = "PicTile"
+lang = "en"
+url = "/en/project/pictile/"
+description = "A lightweight native Mac app for screenshots, pinned images, offline OCR, browsing, annotation and collages. Everything runs locally."
+date = 2026-11-29 00:00:00+08:00
+weight = 1
+comments = true
+commentsTitle = "Feedback and comments"
+joplin_id = "f0d7838e4a2e4b489af7b45bd66eb4d4"
+source_url = "https://zengrong.net/en/project/pictile/"
+lastmod = "2026-11-30T11:23:18.197000+08:00"
+
+[menu.main]
+parent = "projects"
+weight = 1
+
+[product]
+icon = "/pictile-icon.png"
+tagline = "Capture, browse, annotate, stitch and arrange images in one native Mac app"
+version = "26.48.1"
+size = "About 14 MB"
+system = "macOS 15.0+ · Apple Silicon"
+feature_grid = true
+badges = [
+    "macOS 15.0+",
+    "Apple Silicon",
+    "Works offline",
+    "Free",
+]
+aid_download_id = ""
+aid_download_r = 1
+download_label = "Download PicTile for free"
+download_pending_label = "Installer coming soon"
+quick_links = [
+    { label = "Features", href = "#features" },
+    { label = "Tips and tricks", href = "#tips-and-tricks" },
+    { label = "FAQ", href = "#faq" },
+    { label = "Release notes", href = "#release-notes" },
+    { label = "Feedback", href = "#comments" },
+]
+
+[joplin_resources]
+":/4adbceadf93f4b47b5aed62a68aabb01" = "/pictile-feat-lightweight.svg"
+":/d49229d9518e4c0c8bbaf6528c37cf02" = "/pictile-feat-capture.svg"
+":/bdc712ac1ec74a0b89f10aff22c9a831" = "/pictile-feat-ocr.svg"
+":/ed7c5e671a964a9ea12e5540954c2159" = "/pictile-feat-pin.svg"
+":/10fc582e42fc44f2beb56b4e3df4ef60" = "/pictile-feat-annotate.svg"
+":/92bf6fc773994802b7c0fc9c3ca6c0ab" = "/pictile-feat-ruler.svg"
+":/9f28bd77c23642eab4ea61885cf1aabf" = "/pictile-feat-browse.svg"
+":/9a82c49b31224a10883aee17b9ebeb51" = "/pictile-feat-collage.svg"
+":/2f527f095f1643dcaca1fb83c3bef4fe" = "/pictile-feat-export.svg"
+":/39faaa8158ff459d852d52a808312e6d" = "/pictile-demo/intro.mp4"
++++
+
+{{< article-toc >}}
+
+PicTile brings screenshots, pinned images, offline text recognition, browsing, annotation, stitching and collages into a native Mac app of about 14 MB. It works offline, requires no account and needs no Accessibility permission.
+
+{{< video src="/pictile-demo/intro.mp4" >}}
+
+## Features
+
+### Lightweight and native
+
+![Native Mac app](/pictile-feat-lightweight.svg)
+
+Built with Swift 6 and Apple frameworks, PicTile is optimized for Apple Silicon. Images stay on your Mac. The app supports light and dark appearances and Liquid Glass on macOS 26 or later.
+
+### Capture a region or window
+
+![Screen capture](/pictile-feat-capture.svg)
+
+Press `⇧⌘1` to freeze your displays and select a region with an `11×11` pixel loupe. Press `Space` to capture a window with or without its shadow. You can also set a capture delay.
+
+### Recognize text offline
+
+![Offline text recognition](/pictile-feat-ocr.svg)
+
+Press `⇧⌘2` and select a region to copy text you cannot select normally. Apple Vision recognizes English and both simplified and traditional Chinese entirely on your Mac.
+
+### Pin images above other windows
+
+![Pinned images](/pictile-feat-pin.svg)
+
+Press `⌘P` to pin an image. Keep several pins open, scroll or pinch to zoom from 25% to 400%, and hold Option while scrolling to adjust opacity. Double-click a pin to edit it again.
+
+### Edit annotations at any time
+
+![Editable annotations](/pictile-feat-annotate.svg)
+
+Add arrows, text and numbered callouts, highlight an area, apply a mosaic or smart erase, or draw attention with a magnifier or spotlight. You can revisit annotations and undo a gradient background frame.
+
+### Measure pixels and sample colors
+
+![Ruler and color sampler](/pictile-feat-ruler.svg)
+
+Press `2` or `3` for a horizontal or vertical ruler that snaps to edges and measures gaps in pixels or Retina points. Hover over the canvas and press `Tab` to copy a pixel color in one of seven formats.
+
+### Browse and transform images
+
+![Image browser](/pictile-feat-browse.svg)
+
+Press `⌘1` for a full-width thumbnail grid, `Space` for a large preview, or `Enter` for a black full-screen view. Animated GIFs play in the viewer. Press `⌘2` to crop, cut a circle, straighten, rotate or resize with a choice of algorithms.
+
+### Stitch images or use one of 78 collage layouts
+
+![Stitching and collages](/pictile-feat-collage.svg)
+
+In Stitch (`⌘3`), arrange images vertically, horizontally or in a grid, then drag to reorder them. In Collage (`⌘4`), choose from 78 regular and freeform templates for two to nine images. Drag dividers and vertices to adjust the proportions.
+
+### Export in six formats
+
+![Image export](/pictile-feat-export.svg)
+
+Export PNG, WebP, AVIF, HEIC, JPEG or TIFF. Compare file sizes live and use the built-in PNGQuant compression. Saving in place with `⌘S` preserves your `⌘Z` undo history.
+
+## Tips and tricks
+
+### Fine-tune a capture region
+
+While dragging, hold Space to move the selection, Shift for a square, or Option to resize around the center. After releasing the pointer, use the arrow keys to nudge by one point or Shift and an arrow to move ten points. Press `Z` to toggle the loupe.
+
+### Act on a window with one key
+
+Press `⇧⌘1`, then Space to enter window mode. Hover over a window and press `C` to copy, `P` to pin, `T` to recognize text offline, or `S` to save.
+
+### Copy a color from the canvas
+
+In Edit, hold Option for the pixel loupe and press Tab to copy the current color. Click the bottom bar to switch among seven formats, including HEX, RGB, HSL and SwiftUI.
+
+### Bend an arrow or add a callout pointer
+
+Draw an arrow (`A`) or line (`L`), then drag its midpoint to curve it. Drag the orange handle on selected text (`T`) to add a pointer, or drag as you create a numbered callout (`C`).
+
+### Restore editable annotations after a transform
+
+Cropping or rotating flattens the layers. PicTile keeps a snapshot in its two-level history, so pressing `⌘Z` once restores the editable vector annotations.
+
+### Drag a lossless PNG from the title bar
+
+Drag the button beside PicTile in the main title bar, or the hover button at the top right of a pin, straight into WeChat, Lark or a document. There is no need to save a file first.
+
+### Select images while browsing
+
+In Browse (`⌘1`), move with the arrow keys or `H/J/K/L` and press `X` to select images, including in the large preview or full-screen view. Back in the grid, send the selection to Stitch or Collage.
+
+### Hide instantly or quit completely
+
+With menu bar mode enabled, press Esc to hide the app and keep it ready. In Edit this also copies the result to the clipboard. Press `⌥⌘P` to bring PicTile back or `⌥⌘Q` to quit.
+
+## FAQ
+
+### Is PicTile free? Does it upload images?
+
+PicTile is free and works entirely offline. It has no accounts, analytics or cloud endpoints. Screenshots and recognized text stay on your Mac.
+
+### What if macOS cannot verify the developer?
+
+This release is locally signed and has not been notarized. Gatekeeper may block the first launch. The following options apply to your copy of PicTile:
+
+- **System Settings** — Drag PicTile.app to Applications, double-click it once and dismiss the message with Done. Under System Settings → Privacy & Security, click Open Anyway.
+- **Terminal** — Run the following commands:
+
+```bash
+xattr -cr /Applications/PicTile.app
+open /Applications/PicTile.app
+```
+
+If macOS reports a signature verification failure, the project also provides this command: `codesign --force --deep --sign - /Applications/PicTile.app`.
+
+### Which permissions are required? What if capture stops working after an update?
+
+Capture and offline OCR need Screen & System Audio Recording permission under System Settings → Privacy & Security. Browsing, editing, stitching and collages need no extra permission. Global shortcuts work without Accessibility access.
+
+If recording permission is enabled but PicTile still cannot capture after an update, reset the permission and enable it again:
+
+```bash
+tccutil reset ScreenCapture net.zengrong.pictile
+```
+
+### Which Macs are supported?
+
+PicTile requires macOS 15 or later on Apple Silicon (M1 or newer, arm64). It uses native Liquid Glass on macOS 26 or later. Intel Macs are currently unsupported.
+
+### How do Save and Export differ?
+
+When editing a local image, `⌘S` overwrites it in its original format and preserves undo history. For a screenshot or clipboard image, Save opens the export window. Use `⌘E` to choose a folder, filename, format and compression settings.
+
+### Where can I report a bug or suggest a feature?
+
+Leave a message under [Feedback and comments](#comments). Include the version and commit hash shown in Settings (`⌘,`) → About to help identify the build.
+
+## Release notes
+
+### v26.48.1 (2026-11-29)
+
+First public milestone:
+
+- **Capture, pinning and OCR** — Freeze multiple displays, capture windows, recognize Chinese and English locally with Apple Vision, and pin multiple images. Global shortcuts work without Accessibility permission.
+- **Browse and Edit** (`⌘1` / `⌘2`) — Full-width thumbnail grid, black full-screen viewer, animated GIFs, 13 non-destructive annotation tools, pixel rulers, seven color formats, five geometric transforms and two-level undo history.
+- **Stitch and Collage** (`⌘3` / `⌘4`) — Stitch in multiple directions and drag to reorder. Choose from 78 regular and freeform layouts for two to nine images, with adjustable dividers and vertices.
+- **Export and appearance** — Six export formats with integrated libwebp and pngquant, a four-page settings window, UTS #35 naming templates, light and dark themes, and native Liquid Glass on macOS 26 or later.
