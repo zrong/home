@@ -1022,3 +1022,50 @@ footer img { vertical-align: middle; margin-bottom: 0.5rem; }
     width: 100%;
   }
 }
+
+/* ===== 产品功能卡片网格（方案 A：Markdown + SVG 图标静态增强） ===== */
+.product-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.25rem 1.75rem;
+  margin: 1.5rem 0 2.5rem;
+}
+.product-feature-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.product-feature-icon {
+  margin-bottom: 0.75rem;
+}
+.product-feature-icon img {
+  width: 72px;
+  height: 52px;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  object-fit: contain;
+}
+#main-article .project-content .product-feature-card h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+  line-height: 1.35;
+  scroll-margin-top: 6rem;
+}
+#main-article .project-content .product-feature-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--text);
+}
+@media (max-width: 768px) {
+  .product-feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 1.5rem;
+  }
+}
+@media (max-width: 520px) {
+  .product-feature-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
