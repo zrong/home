@@ -29,8 +29,21 @@
     </div>
   </div>
   <div class="navbar-tools">
-    {{ range .Translations }}
-    <a class="language-switch" href="{{ .RelPermalink }}" lang="{{ .Language.Locale }}" hreflang="{{ .Language.Locale }}" data-set-language="{{ .Language.Lang }}">{{ .Language.Label }}</a>
+    {{ if .IsTranslated }}
+    <div class="navbar-group language-menu">
+      <button class="navbar-submenu-toggle language-toggle" type="button" aria-label="{{ partial "ui.html" "语言" }}" aria-expanded="false" aria-controls="nav-languages">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 5h12M9 2v3m3 0c-.8 4.7-3.8 8.5-8 11m2-8c1.2 2.8 3 5 5.5 6.7M13 21l4.5-11L22 21m-7.5-4h6"/>
+        </svg>
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="m2 4 3 3 3-3" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="navbar-dropdown" id="nav-languages" hidden>
+        <span class="language-current" lang="{{ .Language.Locale }}" aria-current="true">{{ .Language.Label }}</span>
+        {{ range .Translations }}
+        <a class="navbar-item" href="{{ .RelPermalink }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Locale }}" data-set-language="{{ .Language.Lang }}">{{ .Language.Label }}</a>
+        {{ end }}
+      </div>
+    </div>
     {{ end }}
     <button class="vp-search-btn" id="search-btn" title="{{ partial "ui.html" "搜索" }} (⌘K)">
       <span class="vp-icon vpi-search"></span>

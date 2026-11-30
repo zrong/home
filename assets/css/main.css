@@ -1071,6 +1071,9 @@ footer img { vertical-align: middle; margin-bottom: 0.5rem; }
   }
 }
 
-.language-switch { color: inherit; white-space: nowrap; font-size: .875rem; }
+.language-toggle { display: inline-flex; align-items: center; gap: .25rem; min-height: 44px; }
+.language-menu .navbar-dropdown { min-width: 8rem; border-radius: .6rem; }
+.language-current { display: block; padding: .5rem .75rem; color: var(--text-muted); font-size: .875rem; }
+.language-menu .navbar-item { font-size: .875rem; }
 .content-language-note { font-size: .9rem; opacity: .8; }
 .navbar:has(.navbar-burger[aria-expanded="true"]) { z-index: 1000; }
