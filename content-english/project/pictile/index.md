@@ -9,7 +9,7 @@ comments = true
 commentsTitle = "Feedback and comments"
 joplin_id = "f0d7838e4a2e4b489af7b45bd66eb4d4"
 source_url = "https://zengrong.net/en/project/pictile/"
-lastmod = "2026-12-01T10:41:17.892000+08:00"
+lastmod = "2026-12-01T12:54:59.633000+08:00"
 
 [menu.main]
 parent = "projects"
@@ -51,6 +51,7 @@ quick_links = [
 ":/9a82c49b31224a10883aee17b9ebeb51" = "/pictile-feat-collage.svg"
 ":/2f527f095f1643dcaca1fb83c3bef4fe" = "/pictile-feat-export.svg"
 ":/39faaa8158ff459d852d52a808312e6d" = "/pictile-demo/intro.mp4"
+":/cb316b402a614e858ef4bf3cd6a5ba0c" = "/pictile-feat-chat-privacy.svg"
 +++
 
 {{< article-toc >}}
@@ -71,7 +72,13 @@ Built with Swift 6 and Apple frameworks, PicTile is optimized for Apple Silicon.
 
 ![Screen capture](/pictile-feat-capture.svg)
 
-Press `⇧⌘1` to freeze your displays and select a region with an `11×11` pixel loupe. Press `Space` to capture a window with or without its shadow. You can also set a capture delay.
+Press `⇧⌘1` to freeze your displays and select a region with an `11×11` pixel loupe. Press `Space` to capture a window with or without its shadow. You can also set a capture delay. Scroll up or down inside a selection to capture a whole conversation or web page in one image.
+
+### Blur identifying details in chat screenshots
+
+![Chat bubble with a pixelated avatar](/pictile-feat-chat-privacy.svg)
+
+Before you share a conversation, PicTile can find avatars, sender names and chat titles on your Mac, including those in a desktop chat sidebar. It covers them in dark gray by default. You can also use pixelation, Gaussian blur or Smart Erase. Each cover stays editable, and pressing `⌘Z` once undoes the whole batch.
 
 ### Recognize text offline
 
@@ -127,7 +134,7 @@ Press `⇧⌘1`, select the chat history or page content, then scroll up or down
 
 ### Hide names and avatars before sharing a chat
 
-Open **Blur → Chat Privacy** to scan for avatars, sender names and conversation titles on your Mac. Review the areas already covered, click dashed boxes to confirm suggestions and drag to cover anything the scan missed. For a recurring avatar or name, choose **Find Matches**, click a sample and confirm the matches before applying the edits.
+In the editor, press `B` and open **Chat Privacy**. To scan only part of a conversation, select that area with `V` first. Review the areas already covered, click dashed boxes to confirm suggestions and drag to cover anything the scan missed. For a recurring avatar or name, choose **Find Matches**, click a sample and confirm the matches before applying the edits.
 
 ### Act on a window with one key
 
@@ -194,6 +201,14 @@ PicTile requires macOS 15 or later on Apple Silicon (M1 or newer, arm64). It use
 ### How do Save and Export differ?
 
 When editing a local image, `⌘S` overwrites it in its original format and preserves undo history. For a screenshot or clipboard image, Save opens the export window. Use `⌘E` to choose a folder, filename, format and compression settings.
+
+### How do I preview design files, game textures or a multipage PDF?
+
+In Browse, open a PSD to see its composite image or a game texture such as DDS, KTX/KTX2, ASTC, PKM or PVR to see its highest-resolution 2D surface. The thumbnail grid shows the first page of a PDF. In large preview or full screen, use the buttons beside the page number to turn pages. The left and right arrow keys switch files. Copy, Edit and Export use the current page.
+
+### How do I switch between English and Chinese?
+
+Open General settings and choose English, Simplified Chinese or the system language. Quit and relaunch PicTile to apply your choice.
 
 ### Where can I report a bug or suggest a feature?
 
