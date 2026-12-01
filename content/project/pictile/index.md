@@ -8,7 +8,8 @@ comments = true
 commentsTitle = "反馈与评论"
 joplin_id = "ae02390ceeb94c46acc991eb9ac5b531"
 source_url = "https://zengrong.net/project/pictile/"
-lastmod = "2026-11-29T23:57:56.639000+08:00"
+lastmod = "2026-12-01T10:40:52.596000+08:00"
+lang = "zh-cn"
 
 [menu.main]
 parent = "projects"
@@ -17,8 +18,8 @@ weight = 1
 [product]
 icon = "/pictile-icon.png"
 tagline = "原生 macOS 轻量级截屏、看图、标注、拼图与拼贴一体工具"
-version = "26.48.1"
-size = "约 14 MB"
+version = "26.49.2"
+size = "4.5 MiB ZIP"
 system = "macOS 15.0+ · Apple Silicon"
 feature_grid = true
 badges = [
@@ -27,7 +28,7 @@ badges = [
     "纯本地离线",
     "免费使用",
 ]
-aid_download_id = ""
+aid_download_id = "148"
 aid_download_r = 1
 download_label = "免费下载 PicTile"
 download_pending_label = "安装包整理中 · 即将开放下载"
@@ -54,7 +55,7 @@ quick_links = [
 
 {{< article-toc >}}
 
-将日常高频的截屏、贴图、离线 OCR、看图、标注、拼图与拼贴收进一个约 14 MB 的原生 macOS 工具——纯本地离线运行，零账号、不联网、无需「辅助功能」权限。
+将日常高频的截屏、贴图、离线 OCR、看图、标注、拼图与拼贴收进一个原生 macOS 工具——纯本地离线运行，零账号、不联网、无需「辅助功能」权限。
 
 {{< video src="/pictile-demo/intro.mp4" >}}
 
@@ -64,7 +65,7 @@ quick_links = [
 
 ![轻量原生](/pictile-feat-lightweight.svg)
 
-基于 Swift 6 与系统原生框架构建，约 14 MB，专为 Apple Silicon 优化。纯本地处理、不联网、支持明暗外观与 macOS 26+ 液态玻璃。
+基于 Swift 6 与系统原生框架构建，专为 Apple Silicon 优化。纯本地处理、不联网、支持明暗外观与 macOS 26+ 液态玻璃。
 
 ### 区域与窗口截屏
 
@@ -118,7 +119,15 @@ quick_links = [
 
 ### 框选截屏时的快捷微调
 
-拖拽选区时按住 `Space` 平移位置、`Shift` 锁定正方形、`Option` 中心对称缩放；松手后可用方向键以 `1pt`（配合 `Shift` 为 `10pt`）微调，按 `Z` 开关放大镜。
+拖拽选区时按住 `Space` 平移位置、`Shift` 锁定正方形、`Option` 中心对称缩放；松手后可用方向键以 `1pt`（配合 `Shift` 为 `10pt`）微调，按住 `Z` 可临时放大指针附近的画面，用滚轮调节倍率，松开后回到原比例。
+
+### 截取整段聊天或长网页
+
+按 `⇧⌘1` 框选聊天记录或网页正文，在选区内上下滚动。回看已截内容时，预览框会跟随当前位置，滚过边界才会延长截图。按 `Esc` 暂停、`C` 继续、`⌘C` 复制整张长图，或按 `Enter` 送入编辑器。
+
+### 分享聊天截图前遮住头像和昵称
+
+打开模糊工具的「聊天截图隐私」，在本机扫描头像、昵称与会话标题。检查已遮挡的区域，点击虚线框确认候选项，也可以拖动补框。要遮住反复出现的头像或文字，点「查找相同项」并选一个样本，确认匹配后再应用。
 
 ### 悬停窗口单键直达动作
 
@@ -146,7 +155,7 @@ quick_links = [
 
 ### `Esc` 秒隐藏保活与 `⌥⌘Q` 退出
 
-开启菜单栏常驻后，按 `Esc` 立即隐藏保活（编辑模式按 `Esc` 还会自动复制结果到剪贴板），再次按 `⌥⌘P` 零延迟唤醒；彻底退出请按 `⌥⌘Q`。
+开启菜单栏常驻后，按 `Esc` 立即隐藏保活。通用设置中的「关闭(Esc)时复制到剪贴板」默认开启，关闭编辑器时会复制完整画布。再次按 `⌥⌘P` 零延迟唤醒；彻底退出请按 `⌥⌘Q`。
 
 ## 常见问题（FAQ）
 
@@ -191,6 +200,13 @@ tccutil reset ScreenCapture net.zengrong.pictile
 直接在下方[反馈与评论](#comments)留言即可，顺手附上 **设置（`⌘,`）→ 关于** 里的版本号与 Commit 哈希会更方便定位。
 
 ## 更新日志（Release Notes）
+
+### v26.49.2 (2026-11-30)
+
+- **滚动截图**支持向上、向下接续同一张长图。即使选区包含固定侧栏或输入框，也会按滚动正文拼接。
+- **聊天截图脱敏**可在本机定位身份信息，逐框确认或补画遮挡，也可按样本查找重复项。应用后每个框仍可调整，整批遮挡可一次撤销。
+- **文件预览**新增 PSD 合成图、静态 SVG、TGA、静态 JXL 和多页 PDF。翻到需要的 PDF 页面即可复制、编辑或导出当前页。游戏纹理支持 DDS、KTX/KTX2、ASTC、PKM、PVR，以及 DDS 或 KTX 1 封装的 ATC。
+- **关闭时复制**可在通用设置中开关，适用于截屏选区、贴图、编辑器、长图预览、拼图和拼贴。
 
 ### v26.48.1 (2026-11-29)
 

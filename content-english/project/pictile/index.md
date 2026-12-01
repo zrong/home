@@ -9,7 +9,7 @@ comments = true
 commentsTitle = "Feedback and comments"
 joplin_id = "f0d7838e4a2e4b489af7b45bd66eb4d4"
 source_url = "https://zengrong.net/en/project/pictile/"
-lastmod = "2026-11-30T11:23:18.197000+08:00"
+lastmod = "2026-12-01T10:41:17.892000+08:00"
 
 [menu.main]
 parent = "projects"
@@ -18,8 +18,8 @@ weight = 1
 [product]
 icon = "/pictile-icon.png"
 tagline = "Capture, browse, annotate, stitch and arrange images in one native Mac app"
-version = "26.48.1"
-size = "About 14 MB"
+version = "26.49.2"
+size = "4.5 MiB ZIP"
 system = "macOS 15.0+ · Apple Silicon"
 feature_grid = true
 badges = [
@@ -28,7 +28,7 @@ badges = [
     "Works offline",
     "Free",
 ]
-aid_download_id = ""
+aid_download_id = "148"
 aid_download_r = 1
 download_label = "Download PicTile for free"
 download_pending_label = "Installer coming soon"
@@ -55,7 +55,7 @@ quick_links = [
 
 {{< article-toc >}}
 
-PicTile brings screenshots, pinned images, offline text recognition, browsing, annotation, stitching and collages into a native Mac app of about 14 MB. It works offline, requires no account and needs no Accessibility permission.
+PicTile brings screenshots, pinned images, offline text recognition, browsing, annotation, stitching and collages into one native Mac app. It works offline, requires no account and needs no Accessibility permission.
 
 {{< video src="/pictile-demo/intro.mp4" >}}
 
@@ -119,7 +119,15 @@ Export PNG, WebP, AVIF, HEIC, JPEG or TIFF. Compare file sizes live and use the 
 
 ### Fine-tune a capture region
 
-While dragging, hold Space to move the selection, Shift for a square, or Option to resize around the center. After releasing the pointer, use the arrow keys to nudge by one point or Shift and an arrow to move ten points. Press `Z` to toggle the loupe.
+While dragging, hold Space to move the selection, Shift for a square, or Option to resize around the center. After releasing the pointer, use the arrow keys to nudge by one point or Shift and an arrow to move ten points. Hold `Z` to magnify the area around the pointer, scroll to adjust the zoom and release the key to return to the original scale.
+
+### Capture a whole conversation or a long web page
+
+Press `⇧⌘1`, select the chat history or page content, then scroll up or down inside the selection. When you revisit captured content, the preview follows your position. The image grows only when you scroll past either end. Press `Esc` to pause, `C` to resume, `⌘C` to copy the entire image or `Enter` to open it in the editor.
+
+### Hide names and avatars before sharing a chat
+
+Open **Blur → Chat Privacy** to scan for avatars, sender names and conversation titles on your Mac. Review the areas already covered, click dashed boxes to confirm suggestions and drag to cover anything the scan missed. For a recurring avatar or name, choose **Find Matches**, click a sample and confirm the matches before applying the edits.
 
 ### Act on a window with one key
 
@@ -147,7 +155,7 @@ In Browse (`⌘1`), move with the arrow keys or `H/J/K/L` and press `X` to selec
 
 ### Hide instantly or quit completely
 
-With menu bar mode enabled, press Esc to hide the app and keep it ready. In Edit this also copies the result to the clipboard. Press `⌥⌘P` to bring PicTile back or `⌥⌘Q` to quit.
+With menu bar mode enabled, press Esc to hide the app and keep it ready. With copy on close enabled in General settings (the default), closing the editor also copies the whole canvas. Press `⌥⌘P` to bring PicTile back or `⌥⌘Q` to quit.
 
 ## FAQ
 
@@ -192,6 +200,13 @@ When editing a local image, `⌘S` overwrites it in its original format and pres
 Leave a message under [Feedback and comments](#comments). Include the version and commit hash shown in Settings (`⌘,`) → About to help identify the build.
 
 ## Release notes
+
+### v26.49.2 (2026-11-30)
+
+- **Scrolling capture** extends a single image in either direction. PicTile aligns the scrolling content even when the selection includes a fixed sidebar or message input field.
+- **Chat Privacy** finds identifying details locally. Review each suggestion, draw a cover by hand or find repeated items from a sample. Each cover stays editable after you apply it, and one undo removes the whole batch.
+- **File previews** now include PSD composites, static SVG, TGA, static JXL and multipage PDF. Turn to a PDF page to copy, edit or export it. Supported game textures include DDS, KTX/KTX2, ASTC, PKM, PVR and ATC in DDS or KTX 1 containers.
+- **Copy on close** is available for capture selections, pins, the editor, scrolling previews, stitched images and collages. You can turn it off in General settings.
 
 ### v26.48.1 (2026-11-29)
 
