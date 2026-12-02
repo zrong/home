@@ -9,7 +9,7 @@ comments = true
 commentsTitle = "Feedback and comments"
 joplin_id = "f0d7838e4a2e4b489af7b45bd66eb4d4"
 source_url = "https://zengrong.net/en/project/pictile/"
-lastmod = "2026-12-01T22:28:59.015000+08:00"
+lastmod = "2026-12-02T21:26:01.493661+08:00"
 
 [menu.main]
 parent = "projects"
@@ -18,8 +18,8 @@ weight = 1
 [product]
 icon = "/pictile-icon.png"
 tagline = "Capture, browse, annotate, stitch and arrange images in one native Mac app"
-version = "26.49.2"
-size = "4.5 MiB ZIP"
+version = "26.49.3"
+size = "4.6 MiB ZIP"
 system = "macOS 15.0+ · Apple Silicon"
 feature_grid = true
 badges = [
@@ -138,9 +138,9 @@ Press `⇧⌘1`, select the chat history or page content, then scroll up or down
 
 In the editor, press `B` and open **Chat Privacy**. To scan only part of a conversation, select that area with `V` first. Review the areas already covered, click dashed boxes to confirm suggestions and drag to cover anything the scan missed. For a recurring avatar or name, choose **Find Matches**, click a sample and confirm the matches before applying the edits.
 
-### Act on a window with one key
+### Window capture shortcuts
 
-Press `⇧⌘1`, then Space to enter window mode. Hover over a window and press `C` to copy, `P` to pin, `T` to recognize text offline, or `S` to save.
+Press `⇧⌘1`, then Space to enter window mode. Hover over a window and press `⌘C` to copy, `⌘P` to pin, `⌘T` to recognize text offline, or `⌘S` to save.
 
 ### Copy a color from the canvas
 
@@ -217,6 +217,12 @@ Open General settings and choose English, Simplified Chinese or the system langu
 Leave a message under [Feedback and comments](#comments). Include the version and commit hash shown in Settings (`⌘,`) → About to help identify the build.
 
 ## Release notes
+
+### v26.49.3 (2026-12-02)
+
+- Copy or export Retina captures at 1× while keeping full resolution for editing and OCR. New annotations scale with the canvas zoom when you start drawing.
+- Capture and Browse show dimensions and shortcuts beside the selection. Press `?` to hide the hints. Press Esc during a window preview to cancel and keep the clipboard intact.
+- Press `S` in the Browse grid to focus folders, or use comma and period to switch between sibling folders. In Collage, double-click a divider to restore it. Both dragging and restoring dividers support undo.
 
 ### v26.49.2 (2026-11-30)
 

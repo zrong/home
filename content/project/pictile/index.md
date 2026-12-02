@@ -8,7 +8,7 @@ comments = true
 commentsTitle = "反馈与评论"
 joplin_id = "ae02390ceeb94c46acc991eb9ac5b531"
 source_url = "https://zengrong.net/project/pictile/"
-lastmod = "2026-12-01T22:28:57.853000+08:00"
+lastmod = "2026-12-02T21:26:01.492811+08:00"
 lang = "zh-cn"
 
 [menu.main]
@@ -18,8 +18,8 @@ weight = 1
 [product]
 icon = "/pictile-icon.png"
 tagline = "原生 macOS 轻量级截屏、看图、标注、拼图与拼贴一体工具"
-version = "26.49.2"
-size = "4.5 MiB ZIP"
+version = "26.49.3"
+size = "4.6 MiB ZIP"
 system = "macOS 15.0+ · Apple Silicon"
 feature_grid = true
 badges = [
@@ -138,9 +138,9 @@ quick_links = [
 
 在编辑器按 `B`，打开「聊天截图隐私」。只想处理部分对话时，可先按 `V` 框选扫描范围。检查已遮挡的区域，点击虚线框确认候选项，也可以拖动补框。要遮住反复出现的头像或文字，点「查找相同项」并选一个样本，确认匹配后再应用。
 
-### 悬停窗口单键直达动作
+### 窗口预览快捷键
 
-按 `⇧⌘1` 进入截屏后按 `Space` 切换窗口模式，光标悬停在目标窗口上直接按 `C` 复制、`P` 贴图、`T` 离线 OCR 或 `S` 快速保存。
+按 `⇧⌘1` 进入截屏后按 `Space` 切换窗口模式，光标悬停在目标窗口上直接按 `⌘C` 复制、`⌘P` 贴图、`⌘T` 离线 OCR 或 `⌘S` 快速保存。
 
 ### 悬停画布一键取色
 
@@ -217,6 +217,12 @@ tccutil reset ScreenCapture net.zengrong.pictile
 直接在下方[反馈与评论](#comments)留言即可，顺手附上 **设置（`⌘,`）→ 关于** 里的版本号与 Commit 哈希会更方便定位。
 
 ## 更新日志（Release Notes）
+
+### v26.49.3 (2026-12-02)
+
+- Retina 截图可按 1× 复制或导出，编辑和 OCR 保留原始分辨率。新建标注会随落笔时的画布缩放调整尺寸。
+- 截图和浏览框选时，选区旁会显示尺寸与快捷键。按 `?` 可收起提示。窗口预览时按 Esc 可取消并保留剪贴板内容。
+- 浏览网格中按 `S` 聚焦目录栏，按 `,` 或 `.` 切换同级目录。拼贴中可双击还原单条分割线，拖动和还原都支持撤销。
 
 ### v26.49.2 (2026-11-30)
 
