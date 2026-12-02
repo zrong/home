@@ -8,7 +8,7 @@ comments = true
 commentsTitle = "反馈与评论"
 joplin_id = "ae02390ceeb94c46acc991eb9ac5b531"
 source_url = "https://zengrong.net/project/pictile/"
-lastmod = "2026-12-01T12:54:34.350000+08:00"
+lastmod = "2026-12-01T22:28:57.853000+08:00"
 lang = "zh-cn"
 
 [menu.main]
@@ -50,15 +50,17 @@ quick_links = [
 ":/2307ca7e2e964ec8a7d06d21e6855a58" = "/pictile-feat-browse.svg"
 ":/abb74a948ae745c2806502100cff5b96" = "/pictile-feat-collage.svg"
 ":/d49b8066bcd94446aefc778f129f1cb0" = "/pictile-feat-export.svg"
-":/b8a5280fe6c747908ce6c151f0a0456a" = "/pictile-demo/intro.mp4"
+":/b8a5280fe6c747908ce6c151f0a0456a" = "/pictile/intro.mp4"
 ":/458e7532654f43aba013f21159a752e9" = "/pictile-feat-chat-privacy.svg"
+":/429b9137652c4277940ae32360ba3e11" = "/pictile/intro-v2.mp4"
+":/fff8342f30354c8696b1be2f9dc871ed" = "/pictile/intro-v3-zh.mp4"
 +++
 
 {{< article-toc >}}
 
 将日常高频的截屏、贴图、离线 OCR、看图、标注、拼图与拼贴收进一个原生 macOS 工具——纯本地离线运行，零账号、不联网、无需「辅助功能」权限。
 
-{{< video src="/pictile-demo/intro.mp4" >}}
+{{< video src="/pictile/intro-v3-zh.mp4" >}}
 
 ## 核心功能
 

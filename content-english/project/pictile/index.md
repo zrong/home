@@ -9,7 +9,7 @@ comments = true
 commentsTitle = "Feedback and comments"
 joplin_id = "f0d7838e4a2e4b489af7b45bd66eb4d4"
 source_url = "https://zengrong.net/en/project/pictile/"
-lastmod = "2026-12-01T12:54:59.633000+08:00"
+lastmod = "2026-12-01T22:28:59.015000+08:00"
 
 [menu.main]
 parent = "projects"
@@ -50,15 +50,17 @@ quick_links = [
 ":/9f28bd77c23642eab4ea61885cf1aabf" = "/pictile-feat-browse.svg"
 ":/9a82c49b31224a10883aee17b9ebeb51" = "/pictile-feat-collage.svg"
 ":/2f527f095f1643dcaca1fb83c3bef4fe" = "/pictile-feat-export.svg"
-":/39faaa8158ff459d852d52a808312e6d" = "/pictile-demo/intro.mp4"
+":/39faaa8158ff459d852d52a808312e6d" = "/pictile/intro.mp4"
 ":/cb316b402a614e858ef4bf3cd6a5ba0c" = "/pictile-feat-chat-privacy.svg"
+":/f6e02dc9331346949b8b8856d064cab2" = "/pictile/intro-v2.mp4"
+":/5507616515754afcb0eeb1a3c93ea816" = "/pictile/intro-v3-en.mp4"
 +++
 
 {{< article-toc >}}
 
 PicTile brings screenshots, pinned images, offline text recognition, browsing, annotation, stitching and collages into one native Mac app. It works offline, requires no account and needs no Accessibility permission.
 
-{{< video src="/pictile-demo/intro.mp4" >}}
+{{< video src="/pictile/intro-v3-en.mp4" >}}
 
 ## Features
 

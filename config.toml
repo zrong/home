@@ -79,3 +79,12 @@ title = "ZRONG's HOME"
 [[module.mounts]]
   source = "content"
   target = "assets/chinese-pages"
+
+[[module.mounts]]
+  source = "static"
+  target = "static"
+
+# 保留已分享的演示视频、字幕与封面直链。
+[[module.mounts]]
+  source = "static/pictile"
+  target = "static/pictile-demo"
