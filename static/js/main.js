@@ -157,11 +157,40 @@ document.addEventListener('DOMContentLoaded', function () {
       return { link, heading: document.getElementById(id) };
     }).filter(item => item.heading);
 
+    // 长目录在桌面侧栏按一级章节折叠，窄屏仍使用原来的整块目录。
+    const groups = new Map();
+    if (tocItems.length > 20) {
+      articleToc.querySelectorAll('nav > ul > li').forEach((row, index) => {
+        const link = row.querySelector(':scope > a');
+        const list = row.querySelector(':scope > ul');
+        if (!link || !list) return;
+        const toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.className = 'toc-toggle';
+        list.id = 'toc-section-' + index;
+        toggle.setAttribute('aria-controls', list.id);
+        toggle.setAttribute('aria-label', link.textContent.trim());
+        row.classList.add('toc-group');
+        row.insertBefore(toggle, link);
+        groups.set(row, { toggle, list });
+        toggle.addEventListener('click', () => setGroupOpen(row, list.hidden));
+      });
+    }
+
+    function setGroupOpen(row, open) {
+      const group = groups.get(row);
+      if (!group) return;
+      group.list.hidden = !open;
+      group.toggle.setAttribute('aria-expanded', String(open));
+    }
+
     let activeItem = null;
     let tocTicking = false;
 
     function syncTocMode() {
       if (tocDetails) tocDetails.open = wideToc.matches;
+      groups.forEach((group, row) => setGroupOpen(row, !wideToc.matches));
+      setActiveItem(null);
     }
 
     function keepActiveVisible() {
@@ -170,6 +199,7 @@ document.addEventListener('DOMContentLoaded', function () {
       const tocRect = articleToc.getBoundingClientRect();
       const topInset = 48;
       const bottomInset = 16;
+      if (!linkRect.height) return;
       if (linkRect.top < tocRect.top + topInset) {
         articleToc.scrollTop -= tocRect.top + topInset - linkRect.top;
       } else if (linkRect.bottom > tocRect.bottom - bottomInset) {
@@ -178,7 +208,6 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function setActiveItem(item) {
-      if (!item) return;
       if (activeItem === item) {
         keepActiveVisible();
         return;
@@ -188,6 +217,11 @@ document.addEventListener('DOMContentLoaded', function () {
         activeItem.link.removeAttribute('aria-current');
       }
       activeItem = item;
+      if (wideToc.matches && groups.size) {
+        const row = item?.link.closest('.toc-group');
+        groups.forEach((group, section) => setGroupOpen(section, section === row));
+      }
+      if (!item) return;
       activeItem.link.classList.add('is-active');
       activeItem.link.setAttribute('aria-current', 'location');
       keepActiveVisible();
@@ -197,7 +231,7 @@ document.addEventListener('DOMContentLoaded', function () {
       tocTicking = false;
       if (!tocItems.length) return;
       const topOffset = (navbar ? navbar.offsetHeight : 0) + 32;
-      let current = tocItems[0];
+      let current = wideToc.matches && groups.size ? null : tocItems[0];
       for (const item of tocItems) {
         if (item.heading.getBoundingClientRect().top <= topOffset) current = item;
         else break;
