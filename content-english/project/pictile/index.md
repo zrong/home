@@ -9,7 +9,7 @@ comments = true
 commentsTitle = "Feedback and comments"
 joplin_id = "f0d7838e4a2e4b489af7b45bd66eb4d4"
 source_url = "https://zengrong.net/en/project/pictile/"
-lastmod = "2026-12-02T21:26:01.493661+08:00"
+lastmod = "2026-12-05T18:30:38.074000+08:00"
 
 [menu.main]
 parent = "projects"
@@ -18,8 +18,8 @@ weight = 1
 [product]
 icon = "/pictile-icon.png"
 tagline = "Capture, browse, annotate, stitch and arrange images in one native Mac app"
-version = "26.49.3"
-size = "4.6 MiB ZIP"
+version = "26.49.4"
+size = "4.7 MiB ZIP"
 system = "macOS 15.0+ · Apple Silicon"
 feature_grid = true
 badges = [
@@ -146,25 +146,29 @@ Press `⇧⌘1`, then Space to enter window mode. Hover over a window and press 
 
 In Edit, hold Option for the pixel loupe and press Tab to copy the current color. Click the bottom bar to switch among seven formats, including HEX, RGB, HSL and SwiftUI.
 
-### Bend an arrow or add a callout pointer
+### Put a label outside the image
 
-Draw an arrow (`A`) or line (`L`), then drag its midpoint to curve it. Drag the orange handle on selected text (`T`) to add a pointer, or drag as you create a numbered callout (`C`).
+Drag the midpoint of an arrow (`A`) or line (`L`) to bend it. Text (`T`) and numbered callouts (`C`) start with a short pointer. Drag the orange handle to aim it, or pull it back into the callout to hide it.
 
-### Restore editable annotations after a transform
+If the screenshot is crowded, move the label outside the image and point back at the detail. The canvas expands to include the label when you copy or export. Move the label back or delete it and the canvas shrinks again. The extra space is transparent when the background is off.
 
-Cropping or rotating flattens the layers. PicTile keeps a snapshot in its two-level history, so pressing `⌘Z` once restores the editable vector annotations.
+### Apply a transform with Return
+
+When cropping, rotating, straightening or resizing, press Return to apply the values you just entered. The first press of Esc after that resets the tool and leaves the window open. Press `⌘Z` to undo the transform and edit the original annotations again.
 
 ### Drag a lossless PNG from the title bar
 
 Drag the button beside PicTile in the main title bar, or the hover button at the top right of a pin, straight into WeChat, Lark or a document. There is no need to save a file first.
 
-### Select images while browsing
+### Combine screenshots and annotate the result
 
-In Browse (`⌘1`), move with the arrow keys or `H/J/K/L` and press `X` to select images, including in the large preview or full-screen view. Back in the grid, send the selection to Stitch or Collage.
+In Browse (`⌘1`), move with the arrow keys or `H/J/K/L` and press `X` to select images. Press `⌥⌘3` to append them to Stitch or `⌥⌘4` to fill empty Collage cells. Both shortcuts also work in Edit. To send just part of the canvas, select it first. The selection includes its annotations and background.
 
-### Hide instantly or quit completely
+Press `E` in Stitch or Collage to annotate the result in Edit. PicTile asks before replacing unsaved edits.
 
-With menu bar mode enabled, press Esc to hide the app and keep it ready. With copy on close enabled in General settings (the default), closing the editor also copies the whole canvas. Press `⌥⌘P` to bring PicTile back or `⌥⌘Q` to quit.
+### Hide the window or quit
+
+Esc first handles any active input, tool or selection. With menu bar mode enabled, hiding the window keeps your work ready. Press `⌥⌘P` to bring it back. Closing the editor copies the whole canvas by default. You can turn this off in General settings. Press `⌥⌘Q` to quit.
 
 ## FAQ
 
@@ -174,7 +178,7 @@ PicTile is free and works entirely offline. It has no accounts, analytics or clo
 
 ### What if macOS cannot verify the developer?
 
-This release is locally signed and has not been notarized. Gatekeeper may block the first launch. The following options apply to your copy of PicTile:
+The ZIP includes a guide called *Read Me First - Developer Cannot Be Verified*. This release is locally signed and has not been notarized. Gatekeeper may block the first launch. The following options apply to your copy of PicTile:
 
 - **System Settings** — Drag PicTile.app to Applications, double-click it once and dismiss the message with Done. Under System Settings → Privacy & Security, click Open Anyway.
 - **Terminal** — Run the following commands:
@@ -214,9 +218,16 @@ Open General settings and choose English, Simplified Chinese or the system langu
 
 ### Where can I report a bug or suggest a feature?
 
-Leave a message under [Feedback and comments](#comments). Include the version and commit hash shown in Settings (`⌘,`) → About to help identify the build.
+Leave a message under [Feedback and comments](#comments). In **Settings (`⌘,`) → About**, click the copy button beside Commit to paste the version and commit together, for example `26.49.4 (eda0bad)`.
 
 ## Release notes
+
+### v26.49.4 (2026-12-05)
+
+- The canvas expands to fit annotations outside the image. Text and numbered callouts have retractable pointers. Outlines, shadows and editing previews have also been updated.
+- Send images from Browse or Edit to Stitch or Collage, then press `E` to edit the result. PicTile asks before replacing unsaved work.
+- Press Return to apply a transform. The first press of Esc afterwards keeps the result and the window open.
+- Copy the version and commit together from About. The ZIP includes first-launch instructions in English and Chinese.
 
 ### v26.49.3 (2026-12-02)
 
