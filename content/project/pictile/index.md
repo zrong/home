@@ -1,5 +1,6 @@
 +++
 title = "PicTile"
+icon_dir = "/icons/pictile"
 description = "原生 macOS 轻量级截屏、贴图、离线 OCR、看图、标注、拼图与拼贴一体工具。纯本地离线运行，无需辅助功能权限。"
 date = 2026-11-29 00:00:00+08:00
 weight = 1

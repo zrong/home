@@ -3,10 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="/favicon.ico" sizes="48x48">
-  <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png">
-  <link rel="apple-touch-icon" sizes="120x120" href="/icons/apple-touch-icon.png">
+  {{ $icons := .Params.icon_dir | default "/icons" }}
+  {{ $ico := cond (isset .Params "icon_dir") (printf "%s/favicon.ico" $icons) "/favicon.ico" }}
+  <link rel="icon" href="{{ $ico }}" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="16x16" href="{{ $icons }}/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ $icons }}/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="120x120" href="{{ $icons }}/apple-touch-icon.png">
   {{ partial "language-head.html" . }}
   <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ partial "ui.html" .Title }} | {{ .Site.Title }}{{ end }}</title>
   <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">

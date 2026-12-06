@@ -1,5 +1,6 @@
 +++
 title = "PicTile"
+icon_dir = "/icons/pictile"
 lang = "en"
 url = "/en/project/pictile/"
 description = "A lightweight native Mac app for screenshots, pinned images, offline OCR, browsing, annotation and collages. Everything runs locally."
