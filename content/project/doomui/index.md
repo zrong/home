@@ -13,6 +13,8 @@ parent = "projects"
 weight = 2
 +++
 
+{{< article-toc >}}
+
 DoomUI 是一套连接 Figma 与 Cocos Creator 的开源 UI 工具链。设计师在 Figma 中调整界面，手动推送所选设计；程序员在 Cocos 中预览变更，确认后生成或更新 Prefab，让设计迭代进入游戏工程。 详细介绍见[《美术切图，程序重拼：游戏 UI 同步的苦，能靠 AI 解决吗？》](https://blog.zengrong.net/post/figma-cocos-ui-sync-doomui/)。
 
 兼容范围：Cocos Creator `>=3.8.6 <3.9.0`。当前已在 macOS + Figma Desktop + Creator 3.8.6 完成运行态验证，范围内其他补丁版本尚未逐一验收。
