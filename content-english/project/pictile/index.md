@@ -10,7 +10,7 @@ comments = true
 commentsTitle = "Feedback and comments"
 joplin_id = "f0d7838e4a2e4b489af7b45bd66eb4d4"
 source_url = "https://zengrong.net/en/project/pictile/"
-lastmod = "2026-12-05T18:30:38.074000+08:00"
+lastmod = "2026-12-08T13:07:34.937000+08:00"
 
 [menu.main]
 parent = "projects"
@@ -19,7 +19,7 @@ weight = 1
 [product]
 icon = "/pictile-icon.png"
 tagline = "Capture, browse, annotate, stitch and arrange images in one native Mac app"
-version = "26.49.4"
+version = "26.50.5"
 size = "4.7 MiB ZIP"
 system = "macOS 15.0+ · Apple Silicon"
 feature_grid = true
@@ -147,6 +147,18 @@ Press `⇧⌘1`, then Space to enter window mode. Hover over a window and press 
 
 In Edit, hold Option for the pixel loupe and press Tab to copy the current color. Click the bottom bar to switch among seven formats, including HEX, RGB, HSL and SwiftUI.
 
+### Zoom in and keep the same line width
+
+Press `⌘+` to zoom in before drawing an arrow next to small text. Arrows keep the same thickness as you zoom. A width of 4 gives you 4 pixels on a regular image or 8 pixels on a 2× PicTile capture sent directly to Edit.
+
+Press `+` or `=` to increase the width and `-` to decrease it. With one annotation selected, the keys adjust that annotation. With none selected, they set the next stroke. The same keys change the font size for text and the brush width for the highlighter (`H`). One press of `⌘Z` undoes a quick series of changes to the same setting on a selected annotation.
+
+The capsule outline shows where the highlighter will land. It defaults to bright yellow at 25% opacity. Hold Shift to draw straight across a line of text.
+
+### Browse a folder of portrait images
+
+When most images are tall, Browse narrows the columns to fit more thumbnails in each row. Use `⌘+` and `⌘-` to zoom the grid from 60% to 400%, or press `⌘0` to reset it. Press `I` to copy the filename, folder path or full file path from the info panel.
+
 ### Put a label outside the image
 
 Drag the midpoint of an arrow (`A`) or line (`L`) to bend it. Text (`T`) and numbered callouts (`C`) start with a short pointer. Drag the orange handle to aim it, or pull it back into the callout to hide it.
@@ -219,9 +231,16 @@ Open General settings and choose English, Simplified Chinese or the system langu
 
 ### Where can I report a bug or suggest a feature?
 
-Leave a message under [Feedback and comments](#comments). In **Settings (`⌘,`) → About**, click the copy button beside Commit to paste the version and commit together, for example `26.49.4 (eda0bad)`.
+Leave a message under [Feedback and comments](#comments). In **Settings (`⌘,`) → About**, click the copy button beside Commit to paste the version and commit together, for example `26.50.5 (8668dd9)`.
 
 ## Release notes
+
+### v26.50.5 (2026-12-08)
+
+- The thumbnail grid adapts column width to the images in each folder and zooms up to 400%. Copy filenames and paths from the info panel.
+- New annotations keep their size as you zoom. Use the plus and minus keys to adjust line width, font size, pixelation strength and other settings. Hold Command with those keys to zoom the canvas.
+- The translucent highlighter previews its coverage before you draw. Freehand drawing uses a pen tip cursor.
+- The ZIP includes release notes in English and Chinese. See `Whats-New.txt` for the adjustment increments for each tool.
 
 ### v26.49.4 (2026-12-05)
 
