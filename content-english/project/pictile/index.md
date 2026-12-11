@@ -10,7 +10,7 @@ comments = true
 commentsTitle = "Feedback and comments"
 joplin_id = "f0d7838e4a2e4b489af7b45bd66eb4d4"
 source_url = "https://zengrong.net/en/project/pictile/"
-lastmod = "2026-12-08T13:07:34.937000+08:00"
+lastmod = "2026-12-11T20:19:02.751000+08:00"
 
 [menu.main]
 parent = "projects"
@@ -19,8 +19,8 @@ weight = 1
 [product]
 icon = "/pictile-icon.png"
 tagline = "Capture, browse, annotate, stitch and arrange images in one native Mac app"
-version = "26.50.5"
-size = "4.7 MiB ZIP"
+version = "26.50.6"
+size = "4.8 MiB ZIP"
 system = "macOS 15.0+ · Apple Silicon"
 feature_grid = true
 badges = [
@@ -167,6 +167,8 @@ If the screenshot is crowded, move the label outside the image and point back at
 
 ### Apply a transform with Return
 
+Resize opens in Percentage mode. Drag the slider, choose a preset, or switch to pixels and enter dimensions to preview the result on the canvas. Click Apply to resample the image at the new size.
+
 When cropping, rotating, straightening or resizing, press Return to apply the values you just entered. The first press of Esc after that resets the tool and leaves the window open. Press `⌘Z` to undo the transform and edit the original annotations again.
 
 ### Drag a lossless PNG from the title bar
@@ -213,6 +215,10 @@ If recording permission is enabled but PicTile still cannot capture after an upd
 tccutil reset ScreenCapture net.zengrong.pictile
 ```
 
+### How do I open selected image formats in PicTile from Finder?
+
+Open **Settings → Associations** to see which app opens PNG, JPEG, WebP, HEIC, AVIF, GIF, TIFF and BMP. Select the formats you want PicTile to open. To switch back, select formats currently assigned to PicTile and click **Restore to Preview**. If macOS asks you to confirm each change, canceling stops the batch and keeps the changes already made.
+
 ### Which Macs are supported?
 
 PicTile requires macOS 15 or later on Apple Silicon (M1 or newer, arm64). It uses native Liquid Glass on macOS 26 or later. Intel Macs are currently unsupported.
@@ -231,9 +237,14 @@ Open General settings and choose English, Simplified Chinese or the system langu
 
 ### Where can I report a bug or suggest a feature?
 
-Leave a message under [Feedback and comments](#comments). In **Settings (`⌘,`) → About**, click the copy button beside Commit to paste the version and commit together, for example `26.50.5 (8668dd9)`.
+Leave a message under [Feedback and comments](#comments). In **Settings (`⌘,`) → About**, click the copy button beside Commit to paste the version and commit together, for example `26.50.6 (9ca70ee)`.
 
 ## Release notes
+
+### v26.50.6 (2026-12-11)
+
+- Use Settings → Associations to set PicTile as the default app for eight image formats or switch selected formats back to Preview.
+- Resize previews percentage and pixel adjustments on the canvas before you apply them.
 
 ### v26.50.5 (2026-12-08)
 

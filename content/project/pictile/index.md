@@ -9,7 +9,7 @@ comments = true
 commentsTitle = "反馈与评论"
 joplin_id = "ae02390ceeb94c46acc991eb9ac5b531"
 source_url = "https://zengrong.net/project/pictile/"
-lastmod = "2026-12-08T13:07:33.423000+08:00"
+lastmod = "2026-12-11T20:18:40.274000+08:00"
 lang = "zh-cn"
 
 [menu.main]
@@ -19,8 +19,8 @@ weight = 1
 [product]
 icon = "/pictile-icon.png"
 tagline = "原生 macOS 轻量级截屏、看图、标注、拼图与拼贴一体工具"
-version = "26.50.5"
-size = "4.7 MiB ZIP"
+version = "26.50.6"
+size = "4.8 MiB ZIP"
 system = "macOS 15.0+ · Apple Silicon"
 feature_grid = true
 badges = [
@@ -167,6 +167,8 @@ quick_links = [
 
 ### 用回车应用裁剪、旋转和尺寸调整
 
+打开「调整大小」时会先看到百分比。拖动滑块、选择预设，或切换到像素并输入尺寸，都能直接在画布上预览。点「应用」才会按新尺寸重采样。
+
 裁剪、自由旋转、水平放置或调整大小时，输完数值直接按 `Enter` 即可应用。刚应用完按一次 `Esc`，工具会重置，窗口仍然打开。要撤销已经应用的变换，按 `⌘Z`，合层前的标注也能继续编辑。
 
 ### 从标题栏直接拖出无损 PNG
@@ -213,6 +215,10 @@ open /Applications/PicTile.app
 tccutil reset ScreenCapture net.zengrong.pictile
 ```
 
+### 如何让 Finder 用 PicTile 打开指定格式的图片？
+
+打开「设置 → 关联」，可以查看 PNG、JPEG、WebP、HEIC、AVIF、GIF、TIFF 和 BMP 各自由哪个 App 打开。勾选要交给 PicTile 的格式即可批量设置。要切回系统「预览」，勾选已关联到 PicTile 的格式，点「还原到预览」。如果 macOS 逐项要求确认，中途取消会保留已完成的更改。
+
 ### 支持哪些 macOS 版本和芯片？
 
 需要 **macOS 15.0+** 与 **Apple Silicon（M1 及以上 `arm64` 芯片）**，在 **macOS 26+** 自动启用原生液态玻璃外观。暂不支持 Intel Mac。
@@ -231,9 +237,14 @@ tccutil reset ScreenCapture net.zengrong.pictile
 
 ### 遇到 Bug 或有建议在哪里反馈？
 
-直接在下方[反馈与评论](#comments)留言即可。打开 **设置（`⌘,`）→ 关于**，点击 Commit 旁的复制按钮，就能把版本号和提交号一起贴到留言里，例如 `26.50.5 (8668dd9)`。
+直接在下方[反馈与评论](#comments)留言即可。打开 **设置（`⌘,`）→ 关于**，点击 Commit 旁的复制按钮，就能把版本号和提交号一起贴到留言里，例如 `26.50.6 (9ca70ee)`。
 
 ## 更新日志（Release Notes）
+
+### v26.50.6 (2026-12-11)
+
+- 「设置 → 关联」支持批量设置八种图片格式的默认打开应用，也可将所选格式切回系统「预览」。
+- 「调整大小」新增实时画布预览，可先比较百分比或像素尺寸，再应用。
 
 ### v26.50.5 (2026-12-08)
 
