@@ -3,14 +3,14 @@ title = "PicTile"
 icon_dir = "/icons/pictile"
 lang = "en"
 url = "/en/project/pictile/"
-description = "A lightweight native Mac app for screenshots, pinned images, offline OCR, browsing, annotation and collages. Everything runs locally."
+description = "A lightweight native Mac app for screenshots, screen recording, pinned images, offline OCR, browsing, annotation and collages. Everything runs locally."
 date = 2026-11-29 00:00:00+08:00
 weight = 1
 comments = true
 commentsTitle = "Feedback and comments"
 joplin_id = "f0d7838e4a2e4b489af7b45bd66eb4d4"
 source_url = "https://zengrong.net/en/project/pictile/"
-lastmod = "2026-12-11T20:19:02.751000+08:00"
+lastmod = "2026-12-12T21:23:46.807000+08:00"
 
 [menu.main]
 parent = "projects"
@@ -18,9 +18,9 @@ weight = 1
 
 [product]
 icon = "/pictile-icon.png"
-tagline = "Capture, browse, annotate, stitch and arrange images in one native Mac app"
-version = "26.50.6"
-size = "4.8 MiB ZIP"
+tagline = "Capture screenshots, record your screen, browse videos and annotate images on Mac"
+version = "26.50.7"
+size = "5.4 MiB ZIP"
 system = "macOS 15.0+ · Apple Silicon"
 feature_grid = true
 badges = [
@@ -59,7 +59,7 @@ quick_links = [
 
 {{< article-toc >}}
 
-PicTile brings screenshots, pinned images, offline text recognition, browsing, annotation, stitching and collages into one native Mac app. It works offline, requires no account and needs no Accessibility permission.
+PicTile brings screenshots, screen recording, pinned images, offline text recognition, browsing, annotation, stitching and collages into one native Mac app. It works offline, requires no account and needs no Accessibility permission.
 
 {{< video src="/pictile/intro-v3-en.mp4" >}}
 
@@ -127,6 +127,16 @@ Export PNG, WebP, AVIF, HEIC, JPEG or TIFF. Compare file sizes live and use the 
 
 ## Tips and tricks
 
+### Record a walkthrough
+
+Press `⇧⌘1` and drag over an area, or press Space and point to a window. Press `R` to prepare the recording, choose system audio or a microphone in the sound panel, then press Return to start. For a few seconds to prepare, turn on the toolbar timer first. To record a whole display, choose Record Display from the menu.
+
+Drag the double-line handle on the selection border to move the recording area while keeping its dimensions fixed. Use the menu bar timer to pause, resume or stop. By default, PicTile saves the MP4 in `~/Movies/PicTile/` and selects it in Browse when you stop.
+
+### Browse videos and save favorites
+
+Videos appear alongside images in the grid, with durations on their thumbnails. In a large preview or full screen, press Space to play or pause and use the arrow keys to switch files. Press `*` to add a file or folder to Favorites in the sidebar.
+
 ### Fine-tune a capture region
 
 While dragging, hold Space to move the selection, Shift for a square, or Option to resize around the center. After releasing the pointer, use the arrow keys to nudge by one point or Shift and an arrow to move ten points. Hold `Z` to magnify the area around the pointer, scroll to adjust the zoom and release the key to return to the original scale.
@@ -161,7 +171,7 @@ When most images are tall, Browse narrows the columns to fit more thumbnails in 
 
 ### Put a label outside the image
 
-Drag the midpoint of an arrow (`A`) or line (`L`) to bend it. Text (`T`) and numbered callouts (`C`) start with a short pointer. Drag the orange handle to aim it, or pull it back into the callout to hide it.
+Drag the midpoint of an arrow (`A`) or line (`L`) to bend it. Numbered markers (`C`) start as teardrops. Drag the tip to point it, or select the marker and press Return to change the number. Text (`T`) supports multiple lines and switches between a bubble and plain text.
 
 If the screenshot is crowded, move the label outside the image and point back at the detail. The canvas expands to include the label when you copy or export. Move the label back or delete it and the canvas shrinks again. The extra space is transparent when the background is off.
 
@@ -207,7 +217,7 @@ If macOS reports a signature verification failure, the project also provides thi
 
 ### Which permissions are required? What if capture stops working after an update?
 
-Capture and offline OCR need Screen & System Audio Recording permission under System Settings → Privacy & Security. Browsing, editing, stitching and collages need no extra permission. Global shortcuts work without Accessibility access.
+For screenshots, screen recording and OCR from the screen, allow Screen & System Audio Recording in System Settings → Privacy & Security. To record narration, also allow microphone access. Global shortcuts work without Accessibility access.
 
 If recording permission is enabled but PicTile still cannot capture after an update, reset the permission and enable it again:
 
@@ -215,9 +225,9 @@ If recording permission is enabled but PicTile still cannot capture after an upd
 tccutil reset ScreenCapture net.zengrong.pictile
 ```
 
-### How do I open selected image formats in PicTile from Finder?
+### How do I open images or videos in PicTile from Finder?
 
-Open **Settings → Associations** to see which app opens PNG, JPEG, WebP, HEIC, AVIF, GIF, TIFF and BMP. Select the formats you want PicTile to open. To switch back, select formats currently assigned to PicTile and click **Restore to Preview**. If macOS asks you to confirm each change, canceling stops the batch and keeps the changes already made.
+In **Settings → Viewing**, choose the image or video tab, select formats and set PicTile as the default app. Each tab remembers its selections. Changes apply only to the current tab. To switch images back, select the image formats assigned to PicTile and click **Restore to Preview**.
 
 ### Which Macs are supported?
 
@@ -237,9 +247,15 @@ Open General settings and choose English, Simplified Chinese or the system langu
 
 ### Where can I report a bug or suggest a feature?
 
-Leave a message under [Feedback and comments](#comments). In **Settings (`⌘,`) → About**, click the copy button beside Commit to paste the version and commit together, for example `26.50.6 (9ca70ee)`.
+Leave a message under [Feedback and comments](#comments). In **Settings (`⌘,`) → About**, click the copy button beside Commit to paste the version and commit together, for example `26.50.7 (51934c3)`.
 
 ## Release notes
+
+### v26.50.7 (2026-12-12)
+
+- Record an area, a window or a full display with system audio and microphone input. Set separate countdowns for screenshots and recordings in Settings → Capture. Choose the output folder, codec, frame rate and bitrate in Save.
+- Browse now plays videos and supports favorites. Set default apps separately for images and videos.
+- Enter exact pixel dimensions when selecting or cropping. Drag a selection into a separate image layer in Edit. Annotation tools remember their last settings.
 
 ### v26.50.6 (2026-12-11)
 
