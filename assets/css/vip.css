@@ -375,3 +375,14 @@
     transition: none !important;
   }
 }
+
+.vip-resource-item.vip-target {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  scroll-margin-block: 6rem;
+}
+
+.vip-share { margin-inline-start: auto; }
+@media (max-width: 480px) {
+  .vip-resource-header .vip-share { width: 100%; }
+}

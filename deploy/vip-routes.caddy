@@ -1,0 +1,5 @@
+# 在 zengrong.net 站点块内引入，放在静态文件处理之前。
+@vipResource path_regexp vipResource ^/vip/res/[1-9][0-9]*/?$
+rewrite @vipResource /vip/index.html
+@vipResourceEn path_regexp vipResourceEn ^/en/vip/res/[1-9][0-9]*/?$
+rewrite @vipResourceEn /en/vip/index.html

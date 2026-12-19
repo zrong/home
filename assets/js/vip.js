@@ -1,5 +1,9 @@
 document.addEventListener('DOMContentLoaded', function () {
   const AID = (window.AID_BASE || '').replace(/\/+$/, '');
+  const current = new URL(window.location.href);
+  const match = current.pathname.match(/^\/(?:en\/)?vip\/res\/([1-9]\d*)\/?$/);
+  const requested = match?.[1] || current.searchParams.get('res');
+  const target = /^[1-9]\d*$/.test(requested) && Number.isSafeInteger(Number(requested)) ? Number(requested) : null;
   const elements = {
     app: document.getElementById('vip-app'),
     intro: document.getElementById('vip-intro'),
@@ -244,7 +248,7 @@ document.addEventListener('DOMContentLoaded', function () {
     try {
       await api('/api/vip/auth/request', {
         method: 'POST',
-        body: JSON.stringify({ email, lang: document.documentElement.lang }),
+        body: JSON.stringify({ email, res: target, lang: document.documentElement.lang }),
       });
       setMessage(
         elements.requestMessage,
@@ -340,7 +344,25 @@ document.addEventListener('DOMContentLoaded', function () {
       startDownload(item, button);
     });
 
-    header.append(name, button);
+    const copy = document.createElement('button');
+    copy.type = 'button';
+    copy.className = 'vip-button vip-share';
+    copy.textContent = window.homeText('复制链接');
+    const share = new URL((current.pathname.startsWith('/en/') ? '/en' : '') +
+      '/vip/res/' + encodeURIComponent(item.dl_id), current.origin);
+    copy.addEventListener('click', async function () {
+      try {
+        await navigator.clipboard.writeText(share.href);
+        copy.textContent = window.homeText('已复制');
+      } catch {
+        window.prompt(window.homeText('复制链接'), share.href);
+      }
+    });
+    header.append(name, copy, button);
+    if (target === Number(item.dl_id)) {
+      listItem.classList.add('vip-target');
+      listItem.tabIndex = -1;
+    }
     listItem.appendChild(header);
 
     const descriptionHtml = typeof item.description_html === 'string'
@@ -398,6 +420,9 @@ document.addEventListener('DOMContentLoaded', function () {
       if (!valid) throw new Error('Invalid download item');
 
       setMessage(elements.resourceMessage, '');
+      if (target && !data.some(item => Number(item.dl_id) === target)) {
+        setMessage(elements.resourceMessage, window.homeText('资源不可用或已下架，请重新加载资源列表。'), 'error');
+      }
       if (data.length === 0) {
         elements.resourcesEmpty.hidden = false;
         return;
@@ -409,6 +434,11 @@ document.addEventListener('DOMContentLoaded', function () {
       });
       elements.resourceList.appendChild(fragment);
       elements.resourceList.hidden = false;
+      const selected = elements.resourceList.querySelector('.vip-target');
+      if (selected) {
+        selected.focus({ preventScroll: true });
+        selected.scrollIntoView({ block: 'center' });
+      }
     } catch (error) {
       if (version !== sessionVersion || currentStatus !== 'active') return;
       if (error.status === 401) {
