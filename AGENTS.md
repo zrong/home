@@ -9,7 +9,7 @@ zengrong.net 主页。Hugo 静态站点。
 | `just dev` | 本地开发服务器 |
 | `just build` | 构建静态文件 |
 | `just deploy` | 构建 + rsync 部署到服务器 |
-| `just push-index` | 推送搜索索引到 aid (需设置 AID_TOKEN) |
+| `just push-index` | 推送搜索索引到 aid（通过 aid CLI） |
 | `just deploy-all` | 部署 + 推送索引（一步完成）|
 
 ## Joplin 同步
@@ -27,7 +27,8 @@ Home 不使用 Blog 的 postid 和 rspeak 页面模型。同步正文以 Markdow
 
 ## 环境变量
 
-- `AID_TOKEN`: API token，用于推送搜索索引到 aid.zengrong.net
+- 索引推送通过 uv 运行工作区的 aid CLI，使用 `[aid]` 配置，可用 `AID_CONFIG` 指定配置文件。凭据优先级遵循 CLI，默认配置未指定密钥或密钥环境变量时可用 `AID_TOKEN` 或 `AID_API_KEY`。
+- 推送前运行 `just push-index --dry-run`，检查 home 分区的 `search:rebuild` 权限和索引条数。
 
 ## 配置
 

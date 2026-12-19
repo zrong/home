@@ -19,10 +19,11 @@ just deploy
 # hugo && rsync -avz --delete public/ ubuntu@zengrong-net:/srv/www/zengrong.net
 ```
 
-更新 aid 搜索索引（部署后可选）：
+更新 Home 搜索索引需要 uv 和工作区的 aid Skill。按 aid CLI 的 `[aid]` 配置提供凭据，也可用 `AID_CONFIG` 指定配置文件。
 
 ```bash
-AID_TOKEN=<your-token> just push-index
+just push-index --dry-run  # 检查权限和条数
+just push-index            # 更新 Home 分区
 ```
 
 ## [zengrong.net](https://zengrong.net) 的历史
