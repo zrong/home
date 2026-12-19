@@ -118,6 +118,7 @@
   "退出失败，请检查网络后稍后再试。": "Could not sign out. Check your connection and try again.",
   "下载": "Download",
   "上传时间：%s": "Uploaded: %s",
+  "更新时间：%s": "Updated: %s",
   "正在加载资源…": "Loading resources…",
   "当前账号没有资源读取权限，请刷新页面重新检查会员状态。": "This account cannot access these resources. Refresh to check your membership.",
   "请求过于频繁，请稍后再试。": "Too many requests. Try again later.",

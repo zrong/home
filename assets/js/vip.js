@@ -381,12 +381,16 @@ document.addEventListener('DOMContentLoaded', function () {
       listItem.appendChild(description);
     }
 
-    const uploadedAt = formatUploadTime(item.uploaded_at);
-    if (uploadedAt) {
-      const uploadTime = document.createElement('p');
-      uploadTime.className = 'vip-resource-upload-time';
-      uploadTime.textContent = window.homeText('上传时间：%s').replace('%s', uploadedAt);
-      listItem.appendChild(uploadTime);
+    const times = [
+      ['上传时间：%s', formatUploadTime(item.uploaded_at)],
+      ['更新时间：%s', formatUploadTime(item.updated_at)],
+    ];
+    for (const [label, value] of times) {
+      if (!value) continue;
+      const line = document.createElement('p');
+      line.className = 'vip-resource-upload-time';
+      line.textContent = window.homeText(label).replace('%s', value);
+      listItem.appendChild(line);
     }
 
     const meta = [formatSize(item.size), typeof item.mime === 'string' ? item.mime : '']
