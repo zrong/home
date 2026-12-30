@@ -89,3 +89,10 @@ just push-index
 ### VIP 永久链接
 
 分享使用 `/vip/res/456` 或 `/vip/?res=456`，英文增加 `/en` 前缀。页面只传正整数 res，邮件消费由 aid 恢复目标，会员授权前不得显示目标元数据。路径入口需要服务器内部重写，示例见 `deploy/vip-routes.caddy`。just deploy 仅同步 public，不会安装该规则。发布前需单独核对服务器配置，验证路径直达、刷新、双语、登录回跳和下载票。
+
+## Spine Skill 项目页
+
+- 中英文文章位于两种语言的 `project/spineskill/index.md`。案例封面和完整的 `https://zengrong.net/spine-viewer/?case=…` 链接各占一个段落。独立播放器不属于 homesite 管理的内容路径，同步前预检链接仍为完整网址。正文不写 iframe。分析链接另带 `panel`，英文链接加 `lang=en`。
+- `static/spine-viewer/` 是独立的只读展示版。`article.mjs` 处理按需嵌入，`viewer.mjs` 处理同步预览、双语界面和教学标记。`bash scripts/sync-viewer.sh /path/to/video2action/assets/viewer` 从上游 Git 工作区同步渲染、数据测量模块及运行时许可证，记录版本到 `core/revision.txt`。升级后检查差异和本地预览。常规构建不需要上游仓库。
+- 仅使用已筛选的演示文件。网页运行所用骨架、图集和视频可被访问者保存。不要拷贝内部 review 清单、调试报告或工程路径。替换资源时同步核对 data.json 中的字节数、源片区间和时长，教学标记按片段内时间核实。
+- 验证时执行 `just build`，核对两种语言的项目列表及文章、独立播放器、手机双栏切换、逐帧定位、分件隔离和动作字节统计。白芷仅待机有匹配视频。

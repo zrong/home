@@ -1,0 +1,138 @@
++++
+title = "Spine Skill"
+slug = "spineskill"
+description = "用《末日公路》的无人机、白芷和温阮，演示视频转 Spine、逐帧制作和角色换装。"
+lang = "zh-cn"
+url = "/project/spineskill/"
+date = 2026-12-30 22:00:00+08:00
+lastmod = "2026-12-30T23:21:57.284000+08:00"
+weight = 3
+comments = true
+joplin_id = "02043708ec0244469af0c33a21100fa1"
+source_url = "https://zengrong.net/project/spineskill/"
+
+[menu.main]
+parent = "projects"
+weight = 3
+
+[joplin_resources]
+":/214b6084a3a845d78c3bf4fab02d0e6a" = "/spineskill/drone.webp"
+":/a5ae08b1301147b687f19507d7dac7f5" = "/spineskill/flow.svg"
+":/540663945c7d4e9fbe5030efadc2024e" = "/spineskill/baizhi.webp"
+":/4fe8ccb6173d4e60879a8deb1a788454" = "/spineskill/wenruan.webp"
++++
+
+Spine Skill 包含三个工具包。同一段视频，选一次动作，就能分别做成 Spine 和逐帧动画。
+
+本文的动画和视频均来自虎澈游戏互动影游《末日公路》。在微信小游戏中搜索「末日公路」即可体验。
+
+| 功能 | 处理内容 | 需要安装的 Skill |
+| --- | --- | --- |
+| 视频 → Spine | 按视频拆件、绑定骨骼，拟合动作 | video2action + spine |
+| 逐帧 → Spine | 用透明序列帧还原动作，保留节奏和锚点 | video2action + spine |
+| 视频 → 逐帧 | 配合抽帧和抠图工具，选出透明帧，设置每帧时长 | video2action + video2frame |
+| Spine → 换肤 | 用同一角色的新原画换装，复用骨架和动作 | video2action + spine |
+| 直接生成 Spine 运行包 | 按确认的分件、骨架和动作数据输出 Spine 3.8 的 JSON、atlas 和 PNG | video2action + spine |
+| 视频动作范围分析 | 从一段或多段视频中标出动作起止时间、关键姿态和事件 | video2action |
+| 视频动作建议 | 推荐动作时长、循环区间和衔接姿势，指出需要补拍或重做的片段 | video2action |
+| 原画 → 动作视频 | 规划动作和时长，确认费用后调用外部视频服务 | video2action |
+| 逐帧调整 | 按源帧记录减帧、调整节奏、校准脚底位置 | video2action + video2frame |
+| 同步预览与分析 | 对照视频、逐帧和 Spine，检查帧时长、图集分件和动作数据体积 | video2action |
+
+![左边是无人机的绿幕视频，右边是 Spine 动画](/spineskill/drone.webp)
+
+[播放无人机对比](/spine-viewer/?case=drone)
+
+把「攻击」调到 0.25 倍速，留意机头下方的三次蓝光。
+
+[下载与安装](#下载与安装)
+
+{{< article-toc >}}
+
+## 三个 Skill 的分工
+
+![视频经 video2action 选段，分别交给 video2frame 和 spine，已有序列帧也能交给 spine](/spineskill/flow.svg)
+
+- **video2action** 从一段或多段视频中选出动作，把起止时间、关键姿态、事件和循环方式写入 `actions.json`。这份清单要配合原片使用。
+- **video2frame** 负责选帧、定位和设置停留时间，适合手绘特效和夸张形变。
+- **spine** 负责拆件、绑定骨骼、调整网格和制作动画。无人机的机身起伏和螺旋桨旋转可以分开调。
+
+后两个包都依赖同版 video2action。同一段视频要做两种成品，三个包都装。
+
+## 无人机：视频转 Spine
+
+这段三连发约 2.83 秒。改成单发时，点[动作分析](/spine-viewer/?case=drone&panel=events)定位第二次蓝光，前后逐帧找起手和收招，给机身留出回到待机姿势的时间。
+
+> 用 video2action 分析 drone.mp4，选出可以循环的待机、移动和一次完整的攻击。把三次发光的时间标出来，先给我看单发的选段。确认后用 spine 拆件、绑定，做成 Spine 3.8 动画。交付 JSON、atlas、PNG、编辑资料和视频对照预览。
+
+只有原画时，先规划动作。生成新视频需另配外部服务。
+
+> 根据这张原画设计待机、移动、攻击。给出每段时长、衔接姿势、生成次数和预计费用。先给方案，等我确认后再提交生成任务。
+
+## 白芷：视频转逐帧
+
+![白芷车战待机视频与透明序列帧](/spineskill/baizhi.webp)
+
+[播放白芷车战小版本](/spine-viewer/?case=baizhi)
+
+白芷的车战画布为 202 × 248。待机共 12 张图，[每张停留约 208 毫秒](/spine-viewer/?case=baizhi&panel=frames)，一轮 2.5 秒。
+
+**交给程序时，张数和时长得分开写。** 如果按每秒 12 帧播放，白芷的呼吸速度就变成原来的 2.5 倍。反过来，每秒 16 个播放刻度也可以只用 10 张图，关键在于哪张多停一下。
+
+> 用 video2action 选出 2.5 秒的待机循环，用 FFmpeg 抽帧，抠掉绿幕。用 video2frame 选 12 张透明 PNG，保持脚底位置，输出 202 × 248 画布的预览。把每张图对应的原帧、裁剪框、锚点和停留时间都留给我。
+
+全套共 42 帧。左攻 10 帧、右攻 6 帧、胜利 14 帧仅展示逐帧。**待补：这三个动作对应的原片。**
+
+已有透明 PNG 和源帧记录，可以从 `sheet.json` 接着调整节奏。
+
+> 把蓄力从 0.5 秒延长到 0.75 秒，起手和收招不动。先从候选帧里补姿态。没有合适的图就告诉我，别把整个动作放慢。
+
+## 已有逐帧转 Spine
+
+曾老师建议先试转身这类遮挡多的动作。藏在身后的胳膊可能要补画，转身幅度大时还得换附件、重做局部骨架。
+
+直接把透明序列和动画配置交给 spine。裁过的图要附原画布尺寸、每帧偏移和锚点。只有 PNG 时，写清顺序、时长和循环方式。
+
+> 把 idle 和 attack 两个目录里的透明 PNG 转成 Spine。按文件名编号排序，待机每秒 8 帧循环，攻击每秒 12 帧只播一次。保留脚底位置，先做攻击，给我看原序列和 Spine 的同步预览。不要生成新视频。
+
+## 温阮：复用骨架换装
+
+![温阮的标准服装参考视频、标准服装和夜蝶两套车战小图](/spineskill/wenruan.webp)
+
+[播放温阮换装对比](/spine-viewer/?case=wenruan)
+
+参考视频只有标准服装。手机上默认对比标准和夜蝶，点「换一组」可调出视频。
+
+两套服装的胜利动作都是 2.5 秒。在手举到最高处暂停，检查手腕、腰部和裙摆。
+
+在 [148 × 181 的车战图集](/spine-viewer/?case=wenruan&panel=atlas)上点分件，或点下方名称，图集边框和动画高亮会同步切换。勾选「仅显示所选分件」可单独检查。
+
+> 用标准服装的可编辑骨架 JSON、分件、运行文件和预览清单做母版，根据夜蝶原画换装。保留身体比例、动作、事件和手的位置，不生成新视频。检查待机、响指和胜利，尤其是抬手时的袖口和衣摆。给我两套服装同步播放的预览。
+
+武器和握法不变时，可以复用原动作。新衣服多一条长飘带，可能就要补骨骼。
+
+## 用播放器检查动画
+
+- [无人机选段](/spine-viewer/?case=drone&panel=video)显示原片时间，进度条从选段的 0 秒开始。各栏按动作进度对齐。教学标记记录画面中的姿态，游戏里的发射和伤害事件要另查。
+- 点[白芷的帧数据](/spine-viewer/?case=baizhi&panel=frames)切换相邻两帧，检查脚底和持枪位置。棋盘格背景便于检查抠图边缘。
+- [温阮的动作数据](/spine-viewer/?case=wenruan&panel=motion)按 JSON 实际字节数统计。对照[资源体积](/spine-viewer/?case=wenruan&panel=size)，两套小图的骨架 JSON 都比 PNG 大得多。
+
+点进播放器，空格播放或暂停，左右键逐张切图，Spine 按每秒 24 个采样点步进。按 I 检查资源。「独立打开」可分享案例。
+
+网页是只读展示版。包内播放器支持视频、逐帧、Spine 三栏对照。只看已有逐帧动画，按 video2action 的说明整理播放清单即可。
+
+## 下载与安装
+
+需要加入胡扯 VIP，请看[这篇公众号付费文章](https://mp.weixin.qq.com/s/uaMgX8urU_HnRArtyYtIxA)，付费后添加曾老师微信拉群。
+
+先装 [video2action](https://zengrong.net/vip/res/149)，再按需下载 [video2frame](https://zengrong.net/vip/res/150) 和 [spine](https://zengrong.net/vip/res/147)。
+
+把各包解压到同一项目的 `.agents/skills/`，确认能直接找到 `.agents/skills/spine/SKILL.md`。
+
+准备 Python 3.13 或更高版本、uv、FFmpeg 和 FFprobe。按各包 README 自检，看到 `ready: true` 后，可用螳螂王范例验证重建、打包和浏览器预览。
+
+## 授权与交付
+
+分析已有视频无需购买视频生成服务。抠图、补画和视频生成工具另配。各包使用范围见随包 LICENSE，使用随包 Spine 运行时须持有效的 Spine Editor 许可证。
+
+需要原生 `.spine` 工程时，单独约定编辑器导入验证。运行文件为 JSON、atlas 和 PNG。最后在目标引擎和手机上检查性能、播放和事件，尤其要核对无人机实际发射的子弹数。

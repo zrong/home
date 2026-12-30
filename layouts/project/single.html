@@ -1,6 +1,6 @@
 {{ define "main" }}
 <main id="main-article" class="project-page">
-  <article class="project-content">
+  <article class="project-content{{ if eq .Slug "spineskill" }} spine-guide{{ end }}">
     <p class="project-back"><a href="{{ .Parent.RelPermalink }}">{{ partial "ui.html" "← 返回项目列表" }}</a></p>
     {{- with .Params.product }}
     <header class="product-hero">
@@ -73,6 +73,9 @@
       {{- $content = $content | replaceRE `</div>\s*<div class="product-feature-grid">` `` -}}
     {{- end -}}
     {{ $content | safeHTML }}
+    {{ if eq .Slug "spineskill" }}
+      <script type="module" src="/spine-viewer/article.mjs"></script>
+    {{ end }}
 
     {{- if .Params.comments }}
     {{ partial "messageboard.html" . }}
