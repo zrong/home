@@ -63,6 +63,7 @@ just dev    # 自动从 localhost:8000 加载 aid API
 - 主导航中「胡扯VIP」位于「BLOG」之后。页面通过 `search_exclude = true` 排除 `index.json`，但公开 HTML 和 sitemap 保留。
 - 邮箱一次性链接、VIP 会话、用户授权、上传和受保护下载均由 aid 的 `/api/vip/*` 提供；Home 只调用 API，请求必须带 `credentials: 'include'`，不得在 HTML/JS 中保存 SMTP 秘密、长期令牌或私有文件路径。
 - 资源说明使用 aid 返回的受限 `description_html` 渲染 Markdown，原始 `description` 仅作纯文本回退，不得在 Home 自行解析 Markdown 或注入未经 aid 处理的 HTML。`uploaded_at`（首次上传）与 `updated_at`（当前文件版本上传）按北京时间分别显示为“上传时间”和“更新时间”，格式为 YYYY-MM-DD HH:mm，编辑元数据不改变文件时间；下载次数不在 VIP 前台展示。任何已登录状态都隐藏顶部介绍、三步流程和邮箱验证区；有效 VIP 直接显示账号栏与资源，待授权、停用、过期和未知状态只显示账号及必要的状态原因，不重复显示资源锁定教程。未登录时保留完整引导，底部隐私说明始终折叠保留。
+- 会员资源列表默认仅显示一行纯文本摘要，可独立或批量展开。永久链接自动展开并定位目标。短纯文本和空说明省略展开控件。卡片头部常显更新日期、文件大小和格式，展开后在底部显示完整时间。移动端仅保留复制和下载图标，按钮须保留可访问名称。
 - 联调需先启动 aid，再运行 Home；除 `just build` 外，还应运行 `node --check assets/js/vip.js` 并验证未登录、待授权、停用、过期、有效 VIP、下载和退出流程，以及暗色和 320/390px 布局。
 - aid 与 Home 分别部署；Home 发布不需要把 VIP 页面推入搜索索引。
 

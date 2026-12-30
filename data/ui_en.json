@@ -1,4 +1,9 @@
 {
+  "展开": "Expand",
+  "收起": "Collapse",
+  "全部展开": "Expand all",
+  "全部收起": "Collapse all",
+  "查看说明": "View details",
   "复制链接": "Copy link",
   "已复制": "Copied",
   "已下载 %s 次": "%s downloads",

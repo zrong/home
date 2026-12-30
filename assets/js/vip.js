@@ -30,6 +30,8 @@ document.addEventListener('DOMContentLoaded', function () {
     resourceMessage: document.getElementById('vip-resource-message'),
     resourcesRetry: document.getElementById('vip-resources-retry'),
     resourcesEmpty: document.getElementById('vip-resources-empty'),
+    toggleAll: document.getElementById('vip-toggle-all'),
+    count: document.getElementById('vip-resource-count'),
     resourceList: document.getElementById('vip-resource-list'),
   };
 
@@ -69,6 +71,9 @@ document.addEventListener('DOMContentLoaded', function () {
     setMessage(elements.resourceMessage, '');
     elements.resourcesRetry.hidden = true;
     elements.resourcesEmpty.hidden = true;
+    summaryObserver.disconnect();
+    elements.toggleAll.hidden = true;
+    elements.count.textContent = '';
     elements.resourceList.hidden = true;
     elements.resourceList.textContent = '';
   }
@@ -302,6 +307,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (typeof value === 'string' && value.trim() && !Number.isFinite(Number(value))) {
       return value.trim();
     }
+    if (value == null || value === '') return '';
     const size = Number(value);
     if (!Number.isFinite(size) || size < 0) return '';
     const units = ['B', 'KB', 'MB', 'GB', 'TB'];
@@ -311,8 +317,8 @@ document.addEventListener('DOMContentLoaded', function () {
       amount /= 1024;
       unit += 1;
     }
-    const digits = unit === 0 || amount >= 10 ? 0 : 1;
-    return `${amount.toFixed(digits)} ${units[unit]}`;
+    const digits = unit === 0 || amount >= 10 ? 0 : 2;
+    return `${Number(amount.toFixed(digits))} ${units[unit]}`;
   }
 
   function formatUploadTime(value) {
@@ -325,85 +331,183 @@ document.addEventListener('DOMContentLoaded', function () {
     return `${day} ${pad(date.getUTCHours())}:${pad(date.getUTCMinutes())}`;
   }
 
-  function createResourceItem(item) {
-    const listItem = document.createElement('li');
-    listItem.className = 'vip-resource-item';
+  const icons = {
+    copy: 'M8 8h12v13H8z M15 5V3H3v13h2',
+    check: 'm4 12 5 5L20 6',
+    download: 'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',
+    update: 'M4 11a8 8 0 1 1 2 6M4 5v6h6M12 7v5l3 2',
+    arrow: 'm6 9 6 6 6-6',
+  };
 
-    const header = document.createElement('div');
-    header.className = 'vip-resource-header';
-    const name = document.createElement('h3');
-    name.className = 'vip-resource-name';
-    name.textContent = item.name;
+  function icon(key) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    const path = document.createElementNS(svg.namespaceURI, 'path');
+    path.setAttribute('d', icons[key]);
+    svg.append(path);
+    return svg;
+  }
 
-    const button = document.createElement('button');
+  function node(tag, className, text = '') {
+    const el = document.createElement(tag);
+    el.className = className;
+    el.textContent = text;
+    return el;
+  }
+
+  function setAction(button, key, label, name) {
+    button.title = window.homeText(label);
+    button.setAttribute('aria-label', button.title + ' ' + name);
+    button.replaceChildren(icon(key), node('span', 'vip-action-label', button.title));
+  }
+
+  function formatType(item) {
+    const mime = String(item.mime || '').split(';')[0].toLowerCase();
+    const known = {
+      'application/x-zip-compressed': 'ZIP', 'application/x-7z-compressed': '7Z',
+      'application/vnd.rar': 'RAR', 'application/x-rar-compressed': 'RAR',
+      'application/vnd.openxmlformats-officedocument.wordprocessingml.document': 'DOCX',
+      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': 'XLSX',
+      'application/vnd.openxmlformats-officedocument.presentationml.presentation': 'PPTX',
+      'text/plain': 'TXT', 'audio/mpeg': 'MP3', 'video/quicktime': 'MOV',
+    };
+    const ext = String(item.filename || item.name).match(/\.([a-z0-9]{1,8})$/i);
+    const subtype = mime.match(/\/(?:x-)?([a-z0-9]{1,10})$/);
+    return known[mime] || (ext?.[1] || subtype?.[1] || '').toUpperCase();
+  }
+
+  function updateAllButton() {
+    const buttons = elements.resourceList.querySelectorAll('.vip-disclosure:not([hidden])');
+    elements.toggleAll.hidden = !buttons.length;
+    const open = buttons.length > 0 && Array.from(buttons).every(b => b.getAttribute('aria-expanded') === 'true');
+    elements.toggleAll.setAttribute('aria-expanded', String(open));
+    elements.toggleAll.replaceChildren(window.homeText(open ? '全部收起' : '全部展开'), icon('arrow'));
+  }
+
+  function setExpanded(button, open) {
+    const card = button.closest('li');
+    const panel = card.querySelector('.vip-details');
+    panel.inert = !open;
+    button.setAttribute('aria-expanded', String(open));
+    button.replaceChildren(window.homeText(open ? '收起' : '展开'), icon('arrow'));
+    card.classList.toggle('is-open', open);
+  }
+
+  elements.toggleAll.addEventListener('click', () => {
+    const open = elements.toggleAll.getAttribute('aria-expanded') !== 'true';
+    elements.resourceList.querySelectorAll('.vip-disclosure:not([hidden])')
+      .forEach(button => setExpanded(button, open));
+    updateAllButton();
+  });
+
+  // 与整行宽度比较，避免展开按钮本身占用空间导致误判。
+  const summaryObserver = new ResizeObserver(entries => {
+    for (const { target: row } of entries) {
+      const button = row.querySelector('button');
+      if (!row.clientWidth) continue;
+      const short = row.querySelector('.vip-summary-text').scrollWidth <= row.clientWidth;
+      if (short && button.getAttribute('aria-expanded') === 'true') setExpanded(button, false);
+      button.hidden = short;
+    }
+    updateAllButton();
+  });
+
+  function addDescription(card, item, updated) {
+    const html = typeof item.description_html === 'string' && item.description_html.trim();
+    const description = node('div', 'vip-resource-description');
+    if (html) {
+      // 只接受 aid 受限渲染器生成的 HTML，摘要和纯文本回退均不解析 Markdown。
+      description.classList.add('vip-markdown');
+      description.innerHTML = html;
+    } else {
+      description.classList.add('vip-resource-description-text');
+      description.textContent = typeof item.description === 'string' ? item.description.trim() : '';
+    }
+    const summary = Array.from(description.childNodes, n => n.textContent).join(' ').replace(/\s+/g, ' ').trim();
+    if (!summary && !description.querySelector('img')) return;
+
+    const panel = node('div', 'vip-details');
+    panel.id = 'vip-details-' + item.dl_id;
+    const body = node('div', 'vip-details-body');
+    body.append(description);
+    const times = node('div', 'vip-times');
+    for (const [label, value] of [['上传时间：%s', formatUploadTime(item.uploaded_at)], ['更新时间：%s', updated]]) {
+      if (value) times.append(node('span', '', window.homeText(label).replace('%s', value)));
+    }
+    if (times.childElementCount) body.append(times);
+    panel.append(body);
+
+    const row = node('div', 'vip-summary');
+    const preview = node('span', 'vip-summary-text', summary || window.homeText('查看说明'));
+    const button = node('button', 'vip-disclosure');
     button.type = 'button';
-    button.className = 'vip-button vip-resource-download';
-    button.textContent = window.homeText('下载');
-    button.setAttribute('aria-label', `${window.homeText("下载")} ${item.name}`);
-    button.addEventListener('click', function () {
-      startDownload(item, button);
+    button.setAttribute('aria-controls', panel.id);
+    button.addEventListener('click', () => {
+      setExpanded(button, button.getAttribute('aria-expanded') !== 'true');
+      updateAllButton();
+      if (!card.classList.contains('is-open') && card.getBoundingClientRect().top < 0) {
+        card.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }
     });
+    row.append(preview, button);
+    card.append(panel, row);
+    setExpanded(button, card.classList.contains('vip-target'));
+    if (!description.querySelector(':not(p), p + p') && !description.textContent.trim().includes('\n')) {
+      summaryObserver.observe(row);
+    }
+  }
 
-    const copy = document.createElement('button');
-    copy.type = 'button';
-    copy.className = 'vip-button vip-share';
-    copy.textContent = window.homeText('复制链接');
+  function createResourceItem(item) {
+    const card = node('li', 'vip-resource-item');
+    if (target === Number(item.dl_id)) {
+      card.classList.add('vip-target');
+      card.tabIndex = -1;
+    }
+    const header = node('div', 'vip-resource-header');
+    const tools = node('div', 'vip-resource-tools');
+    const tags = node('div', 'vip-tags');
+    const updated = formatUploadTime(item.updated_at || item.uploaded_at);
+    if (updated) {
+      const date = node('span', 'vip-tag vip-date');
+      date.title = window.homeText('更新时间：%s').replace('%s', updated);
+      date.setAttribute('aria-label', date.title);
+      const day = updated.slice(0, 10);
+      const year = new Date(Date.now() + 8 * 3600000).getUTCFullYear();
+      date.append(icon('update'));
+      if (day.startsWith(year + '-')) {
+        date.append(node('span', 'vip-year', day.slice(0, 5)), day.slice(5));
+      } else date.append(day);
+      tags.append(date);
+    }
+    for (const value of [formatSize(item.size), formatType(item)]) {
+      if (value) tags.append(node('span', 'vip-tag', value));
+    }
+    const download = node('button', 'vip-button vip-resource-download');
+    const copy = node('button', 'vip-button vip-button-secondary vip-share');
+    copy.type = download.type = 'button';
+    setAction(download, 'download', '下载', item.name);
+    setAction(copy, 'copy', '复制链接', item.name);
+    download.addEventListener('click', () => startDownload(item, download));
     const share = new URL((current.pathname.startsWith('/en/') ? '/en' : '') +
       '/vip/res/' + encodeURIComponent(item.dl_id), current.origin);
-    copy.addEventListener('click', async function () {
+    let reset;
+    copy.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(share.href);
-        copy.textContent = window.homeText('已复制');
+        setAction(copy, 'check', '已复制', item.name);
+        clearTimeout(reset);
+        reset = setTimeout(() => setAction(copy, 'copy', '复制链接', item.name), 1600);
       } catch {
         window.prompt(window.homeText('复制链接'), share.href);
       }
     });
-    header.append(name, copy, button);
-    if (target === Number(item.dl_id)) {
-      listItem.classList.add('vip-target');
-      listItem.tabIndex = -1;
-    }
-    listItem.appendChild(header);
-
-    const descriptionHtml = typeof item.description_html === 'string'
-      ? item.description_html.trim()
-      : '';
-    if (descriptionHtml) {
-      const description = document.createElement('div');
-      description.className = 'vip-resource-description vip-markdown';
-      // description_html 仅由 aid 的受限 Markdown 渲染器生成。
-      description.innerHTML = descriptionHtml;
-      listItem.appendChild(description);
-    } else if (typeof item.description === 'string' && item.description) {
-      const description = document.createElement('p');
-      description.className = 'vip-resource-description vip-resource-description-text';
-      description.textContent = item.description;
-      listItem.appendChild(description);
-    }
-
-    const times = [
-      ['上传时间：%s', formatUploadTime(item.uploaded_at)],
-      ['更新时间：%s', formatUploadTime(item.updated_at)],
-    ];
-    for (const [label, value] of times) {
-      if (!value) continue;
-      const line = document.createElement('p');
-      line.className = 'vip-resource-upload-time';
-      line.textContent = window.homeText(label).replace('%s', value);
-      listItem.appendChild(line);
-    }
-
-    const meta = [formatSize(item.size), typeof item.mime === 'string' ? item.mime : '']
-      .filter(Boolean)
-      .join(' · ');
-    if (meta) {
-      const metaElement = document.createElement('p');
-      metaElement.className = 'vip-resource-meta';
-      metaElement.textContent = meta;
-      listItem.appendChild(metaElement);
-    }
-
-    return listItem;
+    if (tags.childElementCount) tools.append(tags);
+    tools.append(copy, download);
+    header.append(node('h3', 'vip-resource-name', item.name), tools);
+    card.append(header);
+    addDescription(card, item, updated);
+    return card;
   }
 
   async function loadDownloads(version) {
@@ -438,10 +542,12 @@ document.addEventListener('DOMContentLoaded', function () {
       });
       elements.resourceList.appendChild(fragment);
       elements.resourceList.hidden = false;
+      elements.count.textContent = ' (' + data.length + ')';
+      updateAllButton();
       const selected = elements.resourceList.querySelector('.vip-target');
       if (selected) {
         selected.focus({ preventScroll: true });
-        selected.scrollIntoView({ block: 'center' });
+        selected.scrollIntoView({ block: 'start', behavior: 'instant' });
       }
     } catch (error) {
       if (version !== sessionVersion || currentStatus !== 'active') return;
@@ -469,7 +575,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (button.disabled || currentStatus !== 'active') return;
     const version = sessionVersion;
     button.disabled = true;
-    button.textContent = window.homeText('准备下载…');
+    setAction(button, 'download', '准备下载…', item.name);
     setMessage(elements.resourceMessage, window.homeText('正在获取下载链接…'));
 
     try {
@@ -509,7 +615,7 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     } finally {
       button.disabled = false;
-      button.textContent = window.homeText('下载');
+      setAction(button, 'download', '下载', item.name);
     }
   }
 

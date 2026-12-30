@@ -64,7 +64,8 @@
       <section id="vip-resources-section" class="vip-section" aria-labelledby="vip-resources-title">
         <div class="vip-section-heading">
           <span class="vip-section-number" aria-hidden="true">03</span>
-          <h2 id="vip-resources-title" class="vip-section-title">{{ partial "ui.html" "资源下载" }}</h2>
+          <h2 id="vip-resources-title" class="vip-section-title">{{ partial "ui.html" "资源下载" }}<span id="vip-resource-count"></span></h2>
+          <button type="button" class="vip-disclosure" id="vip-toggle-all" aria-controls="vip-resource-list" hidden></button>
         </div>
         <p id="vip-resources-locked" class="vip-muted">{{ partial "ui.html" "VIP 生效后，这里会显示可下载资源。" }}</p>
         <div id="vip-resources" hidden>
