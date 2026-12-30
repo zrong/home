@@ -1,0 +1,117 @@
+character.png
+size: 1215, 265
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+arm_front_left
+  rotate: false
+  xy: 969, 99
+  size: 125, 75
+  orig: 125, 75
+  offset: 0, 0
+  index: -1
+arm_front_right
+  rotate: false
+  xy: 969, 178
+  size: 122, 72
+  orig: 122, 72
+  offset: 0, 0
+  index: -1
+arm_rear_left
+  rotate: false
+  xy: 843, 110
+  size: 122, 85
+  orig: 122, 85
+  offset: 0, 0
+  index: -1
+arm_rear_right
+  rotate: false
+  xy: 714, 110
+  size: 125, 84
+  orig: 125, 84
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 556, 4
+  size: 154, 195
+  orig: 154, 195
+  offset: 0, 0
+  index: -1
+light_attack
+  rotate: false
+  xy: 4, 4
+  size: 319, 257
+  orig: 319, 257
+  offset: 0, 0
+  index: -1
+light_idle
+  rotate: false
+  xy: 714, 4
+  size: 234, 102
+  orig: 234, 102
+  offset: 0, 0
+  index: -1
+light_movement
+  rotate: false
+  xy: 327, 4
+  size: 225, 200
+  orig: 225, 200
+  offset: 0, 0
+  index: -1
+motor_front_left
+  rotate: false
+  xy: 1098, 99
+  size: 51, 64
+  orig: 51, 64
+  offset: 0, 0
+  index: -1
+motor_front_right
+  rotate: false
+  xy: 1095, 178
+  size: 52, 65
+  orig: 52, 65
+  offset: 0, 0
+  index: -1
+motor_rear_left
+  rotate: false
+  xy: 1153, 99
+  size: 50, 64
+  orig: 50, 64
+  offset: 0, 0
+  index: -1
+motor_rear_right
+  rotate: false
+  xy: 1151, 167
+  size: 50, 63
+  orig: 50, 63
+  offset: 0, 0
+  index: -1
+prop_front_left
+  rotate: false
+  xy: 327, 208
+  size: 297, 47
+  orig: 297, 47
+  offset: 0, 0
+  index: -1
+prop_front_right
+  rotate: false
+  xy: 628, 203
+  size: 296, 45
+  orig: 296, 45
+  offset: 0, 0
+  index: -1
+prop_rear_left
+  rotate: false
+  xy: 952, 52
+  size: 256, 43
+  orig: 256, 43
+  offset: 0, 0
+  index: -1
+prop_rear_right
+  rotate: false
+  xy: 952, 4
+  size: 259, 44
+  orig: 259, 44
+  offset: 0, 0
+  index: -1

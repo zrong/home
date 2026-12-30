@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Spine Skill · Viewer</title>
+    <link rel="stylesheet" href="viewer.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <b>Spine Skill</b>
+        <nav id="cases"></nav>
+        <a id="lang"></a>
+      </header>
+      <section>
+        <div class="bar">
+          <div id="actions"></div>
+          <button id="pair"></button><button id="full">⛶</button>
+        </div>
+        <div id="stage"></div>
+        <div id="info" role="status"></div>
+        <div class="bar">
+          <button id="play">▶</button><button id="prev">‹</button
+          ><button id="next">›</button>
+          <input
+            type="range"
+            id="seek"
+            list="moments"
+            min="0"
+            max="10000"
+            value="0"
+          />
+          <datalist id="moments"></datalist>
+          <output></output>
+          <select id="rate">
+            <option>0.25×</option>
+            <option>0.5×</option>
+            <option selected>1×</option>
+            <option>2×</option>
+          </select>
+          <button id="bg">◐</button>
+        </div>
+        <div id="tabs"></div>
+        <div id="panel" hidden></div>
+      </section>
+      <footer>
+        <a id="open"></a
+        ><a href="core/vendor/LICENSE.spine-runtimes"
+          >Spine 3.8 · © Esoteric Software</a
+        >
+      </footer>
+    </main>
+    <script type="module" src="viewer.mjs"></script>
+  </body>
+</html>
