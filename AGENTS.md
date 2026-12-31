@@ -25,6 +25,8 @@ Home 不使用 Blog 的 postid 和 rspeak 页面模型。同步正文以 Markdow
 
 `homesite` 源码位于 `motoko/skills/homesite/`，工作区 `.agents/skills/homesite` 是注册链接。同步不自动部署或更新索引；涉及正文时核对 `lastmod`，发布后另行更新 regional `1` 索引。
 
+顶层 `featureImage` 可指定分享封面。Home 使用站内静态路径，homesite 与 Joplin 的图片资源 ID 双向转换。模板输出绝对地址的 Open Graph 和 Twitter 图片元数据，不在正文前自动插图。
+
 ## 环境变量
 
 - 索引推送通过 uv 运行工作区的 aid CLI，使用 `[aid]` 配置，可用 `AID_CONFIG` 指定配置文件。凭据优先级遵循 CLI，默认配置未指定密钥或密钥环境变量时可用 `AID_TOKEN` 或 `AID_API_KEY`。
