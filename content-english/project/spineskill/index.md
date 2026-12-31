@@ -5,7 +5,7 @@ description = "Video to Spine, sprite timing and outfit reuse with three example
 lang = "en"
 url = "/en/project/spineskill/"
 date = 2026-12-30 22:00:00+08:00
-lastmod = "2026-12-30T23:22:28.907000+08:00"
+lastmod = 2026-12-31T11:34:08+08:00
 weight = 3
 comments = true
 joplin_id = "f25cdaa9de8e47aab31afd7a82a05bc0"
@@ -57,17 +57,17 @@ Play Attack at 0.25× and count the three flashes under the nose. To turn that b
 - **video2frame** selects drawings, positions them and sets hold times. It works well for hand-drawn effects and extreme deformation.
 - **spine** handles parts, bones, meshes and animation. You can adjust the drone's bounce independently of rotor speed.
 
-Both production packages require a matching release of video2action. Install all three to produce both outputs from one video.
+Both spine and video2frame require a matching release of video2action. Name just one Skill in your prompt. It calls its dependencies automatically. Install all three to produce both outputs from one video.
 
 ## Drone · video to Spine
 
 In [Analysis](/spine-viewer/?case=drone&lang=en&panel=events), pause on the second flash of the 2.83-second attack. Step through the surrounding frames to leave time for the body to settle. The demo keeps the burst. This prompt requests one shot.
 
-> Use video2action to find looping idle and move clips and one complete attack in drone.mp4. Mark all three flashes and show me the proposed single-shot cut. After approval, use spine to separate parts, rig them and animate in Spine 3.8. Deliver JSON, atlas, PNG, editable materials and a side-by-side preview with the footage.
+> Use $spine to turn this drone video into a Spine animation. It shows the drone idling, moving and attacking. Change the three-shot burst to a single shot and keep the other movements as close to the original as possible. Take a look at the video and suggest a plan. Wait for my approval before you start.
 
 For a drawing without motion, plan the clips first. Generating footage requires a separate service.
 
-> Plan idle, move and attack from this drawing. Give me durations, transition poses, the number of generations and the estimated cost. Wait for approval before submitting any job.
+> Use $video2action to design idle, move and attack animations for the character in this drawing. Based on the character’s appearance and personality, suggest how each action should look and how long it should last. Show me the plan and estimated cost before generating the video. Wait for my approval.
 
 ## Baizhi · video to frames
 
@@ -79,13 +79,13 @@ The vehicle-battle canvas measures 202 × 248. [Timing](/spine-viewer/?case=baiz
 
 **Give the programmer both the frame count and duration.** At 12 fps, Baizhi would breathe 2.5 times as fast. Conversely, 10 drawings can fill 16 ticks in a second by holding some poses longer.
 
-> Use video2action to select a 2.5-second idle loop. Extract frames with FFmpeg and key out the green. Use video2frame to select 12 transparent PNGs. Lock the feet on a 202 × 248 canvas and preview the loop. Keep source frame numbers, crop bounds, anchors and hold durations.
+> Use $video2frame to turn the idle motion in this video into a frame animation. Remove the green background and make the loop feel natural, with no jitter. Watch the clip and suggest how many frames to keep and how long the loop should be. Show me the result next to the original video.
 
 The set has 42 frames. Left attack (10), right attack (6) and victory (14) are shown as frame sequences only. **Pending: matching source videos for these three actions.** Only idle has a video comparison.
 
 With transparent PNGs and source records, resume from `sheet.json`.
 
-> Extend the wind-up from 0.5 to 0.75 seconds without changing the lead-in or recovery. Look for extra poses in the candidate frames first. If there aren't any, tell me before changing the holds.
+> Use $video2frame to adjust this attack. The wind-up feels too short, so the hit lacks power. What would you change? Try to keep the strike speed and recovery as they are. Show me the two versions side by side.
 
 ## Existing frames to Spine
 
@@ -93,7 +93,7 @@ Try a turn first. An obscured arm may need redrawing, and a wide turn can requir
 
 Give spine the sequence and animation settings. Include canvas dimensions, offsets and anchors for trimmed images. For PNGs alone, specify order, timing and loops.
 
-> Convert idle and attack PNG folders to Spine in numeric filename order. Loop idle at 8 fps and play attack once at 12 fps. Keep the feet planted. Start with attack and compare the sequence and rig side by side. Don't generate new video.
+> Use $spine to turn this frame sequence into a Spine animation. Keep the original motion and timing as closely as you can. Look at the artwork and suggest how to separate the parts and set up the bones. Start with one attack and show it alongside the original. Wait for my approval before working on the other actions.
 
 ## Wenruan · one rig, two outfits
 
@@ -105,7 +105,7 @@ Only the standard outfit has reference footage. Phones show both outfits first. 
 
 Pause the 2.5-second Victory clip with her hand raised. Compare the wrist, waist and hem. Select a part on the [148 × 181 atlas](/spine-viewer/?case=wenruan&lang=en&panel=atlas) or by name below. The outline and animation highlight follow your selection. Check Isolate to watch it alone.
 
-> Use the editable standard skeleton JSON, parts, runtime files and preview manifest as the master. Fit the Night Butterfly artwork to it. Keep proportions, actions, events and hand positions. Skip video generation. Check Idle, Snap and Victory, especially the sleeve and hem when she raises her arm. Show both outfits in sync.
+> Use $spine to give Wenruan a new outfit. Here’s her Spine animation in the standard outfit and the artwork for Night Butterfly. Keep her movements the same. Tell me which parts you can reuse and which you’ll need to remake. When you’re done, play both outfits in sync so I can compare them.
 
 An unchanged weapon and grip favor reuse. A new ribbon may need extra bones.
 
