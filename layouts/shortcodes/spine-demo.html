@@ -1,0 +1,7 @@
+{{- $case := .Get "case" -}}
+{{- $poster := .Get "poster" -}}
+{{- $alt := .Get "alt" -}}
+{{- if or (not (in (slice "wenruan" "baizhi" "drone") $case)) (not $alt) (not (hasPrefix $poster "/")) (not (fileExists (printf "static%s" $poster))) -}}
+  {{- errorf "spine-demo 缺少有效的 case、海报或说明，位置 %s" .Position -}}
+{{- end -}}
+<p data-spine-demo="{{ $case }}"><img src="{{ $poster }}" alt="{{ $alt }}"></p>

@@ -1,4 +1,4 @@
-// 普通图片和链接各占一段，让 homesite 能分别映射附件和站内网址。
+// 中英文 shortcode 都紧邻独立播放链接。
 const article = document.querySelector(".project-content");
 const en = document.documentElement.lang.startsWith("en");
 const players = new Map();
@@ -29,6 +29,7 @@ for (const a of article.querySelectorAll('a[href*="/spine-viewer/?"]')) {
   }
   const poster = a.closest("p")?.previousElementSibling;
   if (!poster?.querySelector("img")) continue;
+  if (poster.dataset.spineDemo && poster.dataset.spineDemo !== key) continue;
   const frame = document.createElement("iframe");
   frame.title = a.textContent;
   frame.allowFullscreen = true;
