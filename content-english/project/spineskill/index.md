@@ -5,7 +5,7 @@ description = "Video to Spine, sprite timing and outfit reuse with three example
 lang = "en"
 url = "/en/project/spineskill/"
 date = 2026-12-30 22:00:00+08:00
-lastmod = 2026-12-31T11:34:08+08:00
+lastmod = "2026-12-31T11:34:41.313000+08:00"
 weight = 3
 comments = true
 joplin_id = "f25cdaa9de8e47aab31afd7a82a05bc0"
@@ -20,11 +20,14 @@ weight = 3
 ":/92abef8302104f2f82d6236b40cf569b" = "/spineskill/flow-en.svg"
 ":/f2a683c3b8204c79ad059c052256d356" = "/spineskill/baizhi.webp"
 ":/0eed8cca770a4590bbb2e4a5620b72a4" = "/spineskill/wenruan.webp"
+":/85ef4f149d9b453b9e29315f7b90d664" = "/gh_523e8d6424c0_430-b09e2be435.jpg"
 +++
 
 Spine Skill includes three packages. Select clips once and use them for both skeletal and frame animation.
 
-All footage and animations here come from 虎澈游戏’s interactive video game 《末日公路》. Search for **末日公路** in WeChat Mini Games to play it.
+All footage and animations here come from 虎澈游戏’s interactive video game 《末日公路》. Scan the code with WeChat or search for **末日公路** in WeChat Mini Games to play.
+
+![WeChat QR code for 《末日公路》](/gh_523e8d6424c0_430-b09e2be435.jpg)
 
 | Task | What you can do | Required Skills |
 | --- | --- | --- |

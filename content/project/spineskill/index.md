@@ -5,7 +5,7 @@ description = "用《末日公路》的无人机、白芷和温阮，演示视�
 lang = "zh-cn"
 url = "/project/spineskill/"
 date = 2026-12-30 22:00:00+08:00
-lastmod = 2026-12-31T11:34:08+08:00
+lastmod = "2026-12-31T11:34:37.155000+08:00"
 weight = 3
 comments = true
 joplin_id = "02043708ec0244469af0c33a21100fa1"
@@ -20,11 +20,14 @@ weight = 3
 ":/a5ae08b1301147b687f19507d7dac7f5" = "/spineskill/flow.svg"
 ":/540663945c7d4e9fbe5030efadc2024e" = "/spineskill/baizhi.webp"
 ":/4fe8ccb6173d4e60879a8deb1a788454" = "/spineskill/wenruan.webp"
+":/64efbd45028d47d9a1128af65840ba07" = "/gh_523e8d6424c0_430-b09e2be435.jpg"
 +++
 
 Spine Skill 包含三个工具包。同一段视频，选一次动作，就能分别做成 Spine 和逐帧动画。
 
-本文的动画和视频均来自虎澈游戏互动影游《末日公路》。在微信小游戏中搜索「末日公路」即可体验。
+本文的动画和视频均来自虎澈游戏互动影游《末日公路》。用微信扫描下方二维码，或在微信小游戏中搜索「末日公路」即可体验。
+
+![末日公路微信二维码](/gh_523e8d6424c0_430-b09e2be435.jpg)
 
 | 功能 | 处理内容 | 需要安装的 Skill |
 | --- | --- | --- |
