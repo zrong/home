@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -45,11 +45,16 @@
         <div id="panel" hidden></div>
       </section>
       <footer>
-        <a id="open"></a
-        ><a href="core/vendor/LICENSE.spine-runtimes"
+        <a id="open"></a>
+        <a href="core/vendor/LICENSE.spine-runtimes"
           >Spine 3.8 · © Esoteric Software</a
         >
       </footer>
+      <template id="community">
+        <aid-pageview uri="/spine-viewer/" r="1"></aid-pageview>
+        <aid-messageboard id="comments" uri="/spine-viewer/" r="1"
+          page-title="Spine Skill · Viewer"></aid-messageboard>
+      </template>
     </main>
     <script type="module" src="viewer.mjs"></script>
   </body>

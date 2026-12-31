@@ -94,6 +94,8 @@ just push-index
 
 ## Spine Skill 项目页
 
+- 独立播放器不走 Hugo 基础模板。仅顶层页面加载 aid 的 `aid-pageview` 和 `aid-messageboard`，使用 Home 分区 `r=1` 和固定 URI `/spine-viewer/`，中英文及所有案例共用。文章 iframe 不加载 aid。播放器的 JS、CSS 版本参数取 aid API 构建产物各自 SHA-256 的前 12 位。
+- 本地联调检查每次独立打开各请求一次 PV 和留言列表，文章里的三个 iframe 均不请求。确认手机留言表单单列显示、输入空格、方向键和 I 不触发播放与分析快捷键，仅在隔离环境测试留言提交。
 - 中英文文章位于两种语言的 `project/spineskill/index.md`。两种语言均用 `{{< spine-demo case="wenruan" poster="/spineskill/wenruan.webp" alt="温阮换装对比" >}}`，下一段单独保留播放链接。Joplin 中英文原稿在同一位置使用原生 MP4 附件，按下一段播放链接的 case 配对，录屏不进入 Home。独立播放器不属于 homesite 管理的内容路径，同步前预检链接仍为完整网址。正文不写 iframe。分析链接另带 `panel`，英文链接加 `lang=en`。
 - `static/spine-viewer/` 是独立的只读展示版。`article.mjs` 处理按需嵌入，`viewer.mjs` 处理同步预览、双语界面和教学标记。`bash scripts/sync-viewer.sh /path/to/video2action/assets/viewer` 从上游 Git 工作区同步渲染、数据测量模块及运行时许可证，记录版本到 `core/revision.txt`。升级后检查差异和本地预览。常规构建不需要上游仓库。
 - 仅使用已筛选的演示文件。网页运行所用骨架、图集和视频可被访问者保存。不要拷贝内部 review 清单、调试报告或工程路径。替换资源时同步核对 data.json 中的字节数、源片区间和时长，教学标记按片段内时间核实。

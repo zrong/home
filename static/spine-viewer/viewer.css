@@ -49,6 +49,31 @@ a {
 footer {
   font-size: 12px;
 }
+aid-pageview {
+  margin-right: auto;
+  border-left: 1px solid #354253;
+  padding-left: 8px;
+  color: #aebed0;
+}
+#comments {
+  display: block;
+  margin: 16px 0 0;
+  padding: 0 12px 12px;
+  border-top: 1px solid #354253;
+  --aid-bg: #10151e;
+  --aid-bg-alt: #283547;
+  --aid-input-bg: #192231;
+  --aid-border: #354253;
+  --aid-border-strong: #506077;
+  --aid-text: #e9edf7;
+  --aid-text-strong: #e9edf7;
+  --aid-muted: #aebed0;
+  --aid-link: #8ee0ca;
+  --aid-link-hover: #b7f7e8;
+}
+:fullscreen #comments {
+  display: none;
+}
 section {
   background: #192231;
   border: 1px solid #354253;

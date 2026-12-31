@@ -64,7 +64,33 @@ open.textContent = embedded
 if (embedded) {
   open.target = "_blank";
   open.rel = "noopener";
+} else {
+  // 文章已有自己的 PV 和留言。独立页各语言、案例和面板共用一个地址。
+  if (["zengrong.net", "www.zengrong.net"].includes(location.hostname))
+    loadCommunity("https://aid.zengrong.net");
+  else if (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname))
+    loadCommunity("http://localhost:8000");
 }
+
+function loadCommunity(base) {
+  const aid = document.createElement("script");
+  aid.src = base + "/static/aidapi.js?v=f40f89ec1695";
+  aid.onload = () => {
+    const content = $("#community").content;
+    const views = content.querySelector("aid-pageview");
+    views.setAttribute("fmt-hit-num", tr("%s 次浏览", "Views · %s"));
+    const comments = content.querySelector("aid-messageboard");
+    comments.lang = document.documentElement.lang;
+    comments.setAttribute("css-url", base + "/static/aidapi.css?v=7b051b171ac1");
+    open.after(views);
+    $("#community").replaceWith(content);
+  };
+  aid.onerror = () => {
+    add($("main"), "p", tr("留言加载失败。", "Could not load comments."));
+  };
+  document.head.append(aid);
+}
+
 const data = await fetch(id + "/data.json").then((r) => r.json());
 const small = matchMedia("(max-width: 600px)");
 let key = { drone: "atk", wenruan: "win", baizhi: "idle" }[id],
@@ -340,7 +366,11 @@ $("#full").onclick = async () => {
 };
 document.onvisibilitychange = play;
 document.onkeydown = (e) => {
-  if (e.target.matches("input,select") || e.altKey || e.metaKey || e.ctrlKey)
+  // Shadow DOM 的表单事件在 document 上以留言组件为 target。
+  if (
+    e.target.closest("#comments, input, select, textarea, [contenteditable]") ||
+    e.isComposing || e.altKey || e.metaKey || e.ctrlKey
+  )
     return;
   if (e.shiftKey && ["ArrowRight", "ArrowLeft"].includes(e.key)) {
     e.preventDefault();
