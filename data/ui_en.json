@@ -1,4 +1,12 @@
 {
+  "填写邮箱后，我们会发送一封留言确认邮件。": "We’ll email you a link to confirm your comment.",
+  "有人回复我的留言时，通过邮件通知我。": "Email me when someone replies to this comment.",
+  "重新发送": "Resend",
+  "留言已提交，请查收确认邮件。": "Check your email to confirm your comment.",
+  "留言已保存，请稍后重新发送确认邮件。": "Comment saved. Please resend the email later.",
+  "已请求重新发送，请查收邮件。": "Email requested. Check your inbox.",
+  "请稍后重新发送确认邮件。": "Please wait before requesting another email.",
+  "无法重发，请刷新页面。": "Cannot resend. Reload the page.",
   "展开": "Expand",
   "收起": "Collapse",
   "全部展开": "Expand all",

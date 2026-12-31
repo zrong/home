@@ -13,10 +13,15 @@
       <input id="mb-email" class="mb-field" type="email" placeholder="{{ partial "ui.html" "邮箱（可选）" }}">
       <input id="mb-website" class="mb-field" type="url" placeholder="{{ partial "ui.html" "网站（可选）" }}">
     </div>
+    <div class="mb-mail" id="mb-mail" hidden>
+      <div>{{ partial "ui.html" "填写邮箱后，我们会发送一封留言确认邮件。" }}</div>
+      <label><input type="checkbox" id="mb-notify"> {{ partial "ui.html" "有人回复我的留言时，通过邮件通知我。" }}</label>
+    </div>
     <textarea id="mb-text" class="mb-textarea" placeholder="{{ partial "ui.html" "请输入至少 3 个字。" }}" minlength="3"></textarea>
     <div class="mb-form-footer">
       <button id="mb-submit" class="mb-submit" type="button">{{ partial "ui.html" "提交" }}</button>
-      <span id="mb-msg" class="mb-msg"></span>
+      <span id="mb-msg" class="mb-msg" role="status"></span>
+      <button id="mb-resend" type="button" class="mb-form-reply-cancel" hidden>{{ partial "ui.html" "重新发送" }}</button>
     </div>
   </div>
 </section>
@@ -42,6 +47,38 @@
 
   if (!listEl || !titleEl || !submitEl) return;
 
+  const email = document.getElementById('mb-email');
+  const notify = document.getElementById('mb-notify');
+  const resend = document.getElementById('mb-resend');
+  const lang = document.documentElement.lang.startsWith('en') ? 'en' : 'zh';
+  let lastId;
+  function syncMail() {
+    document.getElementById('mb-mail').hidden = !email.value.trim();
+    if (!email.value.trim()) notify.checked = false;
+  }
+  email.addEventListener('input', syncMail);
+  syncMail();
+  resend.addEventListener('click', async () => {
+    resend.disabled = true;
+    try {
+      const result = await fetch(`${AID}/api/messageboard/resend?mb_tid=${lastId}`, {
+        method: 'POST', credentials: 'include'
+      });
+      msgEl.textContent = window.homeText(result.ok ? '已请求重新发送，请查收邮件。'
+        : result.status === 429 ? '请稍后重新发送确认邮件。' : '无法重发，请刷新页面。');
+    } catch {
+      msgEl.textContent = window.homeText('提交失败，请稍后再试。');
+    } finally {
+      resend.disabled = false;
+    }
+  });
+
+  function escapeText(value) {
+    const node = document.createElement('div');
+    node.textContent = value;
+    return node.innerHTML.replaceAll('"', '&quot;');
+  }
+
   function gravatar(hash) {
     return `https://www.gravatar.com/avatar/${hash}?s=72&d=mp`;
   }
@@ -53,14 +90,15 @@
   }
 
   function renderItem(mb, isChild) {
-    const authorHtml = mb.website
-      ? `<a href="${mb.website}" target="_blank" rel="nofollow">${mb.author || window.homeText('匿名')}</a>`
-      : (mb.author || window.homeText('匿名'));
+    const name = escapeText(mb.author || window.homeText('匿名'));
+    const authorHtml = mb.website && /^https?:/i.test(mb.website)
+      ? `<a href="${escapeText(mb.website)}" target="_blank" rel="noopener nofollow">${name}</a>`
+      : name;
     const pending = mb.status !== 1
       ? `<span class="mb-pending">{{ partial "ui.html" "待审核" }}</span>` : '';
     const childClass = isChild ? ' is-child' : '';
     let html = `
-      <div class="mb-item${childClass}" data-tid="${mb.mb_tid}">
+      <div id="aid-mb-message-${mb.mb_tid}" class="mb-item${childClass}" data-tid="${mb.mb_tid}">
         <img class="mb-avatar" src="${gravatar(mb.hash)}" alt="avatar" loading="lazy">
         <div class="mb-body">
           <div class="mb-meta">
@@ -70,7 +108,7 @@
           </div>
           <div class="mb-text">${mb.text}</div>
           <div class="mb-actions">
-            <button class="mb-reply-btn" type="button" data-tid="${mb.mb_tid}" data-author="${mb.author || window.homeText('匿名')}">{{ partial "ui.html" "回复" }}</button>
+            <button class="mb-reply-btn" type="button" data-tid="${mb.mb_tid}" data-author="${name}" ${mb.status !== 1 ? 'hidden' : ''}>{{ partial "ui.html" "回复" }}</button>
           </div>
         </div>
       </div>`;
@@ -82,7 +120,7 @@
 
   function loadComments() {
     listEl.innerHTML = '<div class="mb-empty">{{ partial "ui.html" "加载中…" }}</div>';
-    fetch(`${AID}/api/messageboard/list?uri=${encodeURIComponent(URI)}&title=${TITLE}&r=${R}`)
+    fetch(`${AID}/api/messageboard/list?uri=${encodeURIComponent(URI)}&title=${TITLE}&r=${R}`, { credentials: 'include' })
       .then(r => r.json())
       .then(data => {
         mbPid = data.mb_pid;
@@ -94,6 +132,13 @@
           return;
         }
         listEl.innerHTML = replies.map(mb => renderItem(mb, false)).join('');
+        if (/^#aid-mb-message-\d+$/.test(location.hash)) {
+          const target = document.getElementById(location.hash.slice(1));
+          if (target) {
+            target.classList.add('mb-target');
+            requestAnimationFrame(() => target.scrollIntoView({ block: 'center' }));
+          }
+        }
         listEl.querySelectorAll('.mb-reply-btn').forEach(btn => {
           btn.addEventListener('click', () => {
             replyTo = parseInt(btn.dataset.tid, 10);
@@ -125,6 +170,8 @@
       msgEl.textContent = window.homeText('页面尚未就绪，请稍后再试。');
       return;
     }
+    if (!email.reportValidity() || !document.getElementById('mb-website').reportValidity()) return;
+    resend.hidden = true;
     submitEl.disabled = true;
     msgEl.className = 'mb-msg';
     msgEl.textContent = window.homeText('提交中…');
@@ -133,28 +180,38 @@
       parent:  replyTo,
       mb_tid:  0,
       author:  document.getElementById('mb-author').value.trim() || null,
-      email:   document.getElementById('mb-email').value.trim()  || null,
+      email: email.value.trim() || null,
+      notification: notify.checked,
+      lang,
       website: document.getElementById('mb-website').value.trim() || null,
       text,
     };
     fetch(`${AID}/api/messageboard`, {
-      method: 'POST',
+      method: 'POST', credentials: 'include',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
     })
-      .then(r => r.json())
+      .then(async r => {
+        if (r.status === 429) return { detail: window.homeText('操作过于频繁，请稍后再试。') };
+        if (!r.ok) throw new Error('Comment submission failed');
+        return r.json();
+      })
       .then(data => {
         submitEl.disabled = false;
         if (data.detail) {
           msgEl.className = 'mb-msg is-error';
-          msgEl.textContent = document.documentElement.lang === 'en' ? window.homeText('提交失败，请稍后再试。') : data.detail;
+          msgEl.textContent = data.detail;
           return;
         }
         document.getElementById('mb-text').value = '';
         replyTo = 0;
         hintEl.classList.remove('is-active');
         msgEl.className = 'mb-msg';
-        msgEl.textContent = window.homeText('已提交，待审核后显示。');
+        notify.checked = false;
+        lastId = data.mb_tid;
+        resend.hidden = !['ok', 'cooldown'].includes(data.mail);
+        msgEl.textContent = window.homeText(data.mail === 'ok' ? '留言已提交，请查收确认邮件。'
+          : data.mail === 'cooldown' ? '留言已保存，请稍后重新发送确认邮件。' : '已提交，待审核后显示。');
         loadComments();
       })
       .catch(err => {

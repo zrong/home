@@ -74,14 +74,14 @@ if (embedded) {
 
 function loadCommunity(base) {
   const aid = document.createElement("script");
-  aid.src = base + "/static/aidapi.js?v=f40f89ec1695";
+  aid.src = base + "/static/aidapi.js?v=6f4fd23002be";
   aid.onload = () => {
     const content = $("#community").content;
     const views = content.querySelector("aid-pageview");
     views.setAttribute("fmt-hit-num", tr("%s 次浏览", "Views · %s"));
     const comments = content.querySelector("aid-messageboard");
     comments.lang = document.documentElement.lang;
-    comments.setAttribute("css-url", base + "/static/aidapi.css?v=7b051b171ac1");
+    comments.setAttribute("css-url", base + "/static/aidapi.css?v=e669b833d527");
     open.after(views);
     $("#community").replaceWith(content);
   };
