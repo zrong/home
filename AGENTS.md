@@ -2,6 +2,8 @@
 
 zengrong.net 主页。Hugo 静态站点。
 
+站点管理见 `../.agents/skills/mysite/SKILL.md`。用 `just deploy-preview` 预览构建和远端删除清单。单独发布和推送索引分别授权。
+
 ## 常用命令
 
 | 命令 | 说明 |
@@ -14,16 +16,16 @@ zengrong.net 主页。Hugo 静态站点。
 
 ## Joplin 同步
 
-生涯、关于和项目等 `.Content` 驱动的 Markdown 页面通过工作区 `.agents/skills/homesite/` 与 Joplin Home 笔记本双向同步。先读取该 skill 的 `SKILL.md` 和 frontmatter 约定，使用 `homesite status` / `sync --dry-run` 预检；首次迁移须明确同步方向。
+生涯、关于和项目等 `.Content` 驱动的 Markdown 页面通过工作区 `.agents/skills/mysite/workflows/homesite/` 与 Joplin Home 笔记本双向同步。先读取 mysite 的 `SKILL.md`、homesite 的 `workflow.md` 和 frontmatter 约定，使用 `homesite status` / `sync --dry-run` 预检；首次迁移须明确同步方向。
 
 ```bash
-uv run --project ../.agents/skills/homesite/scripts homesite status --page /career/
-uv run --project ../.agents/skills/homesite/scripts homesite sync --page /career/ --dry-run
+uv run --project ../.agents/skills/mysite/workflows/homesite/scripts homesite status --page /career/
+uv run --project ../.agents/skills/mysite/workflows/homesite/scripts homesite sync --page /career/ --dry-run
 ```
 
 Home 不使用 Blog 的 postid 和 rspeak 页面模型。同步正文以 Markdown 为准，不把网页容器、段落、列表或样式 HTML 写入 Joplin；生涯标签使用 `layouts/shortcodes/tag.html`，图片统一使用标准 Markdown，`![alt](url)` 的方括号内容即图片 alt。
 
-`homesite` 源码位于 `motoko/skills/homesite/`，工作区 `.agents/skills/homesite` 是注册链接。同步不自动部署或更新索引；涉及正文时核对 `lastmod`，发布后另行更新 regional `1` 索引。
+`homesite` 源码位于 `motoko/skills/mysite/workflows/homesite/`，工作区 `.agents/skills/mysite` 是注册链接。同步不自动部署或更新索引；涉及正文时核对 `lastmod`，发布后另行更新 regional `1` 索引。
 
 顶层 `featureImage` 可指定分享封面。Home 使用站内静态路径，homesite 与 Joplin 的图片资源 ID 双向转换。模板输出绝对地址的 Open Graph 和 Twitter 图片元数据，不在正文前自动插图。
 
@@ -86,7 +88,7 @@ just push-index
 
 中文源稿在 `content/`，英文译文在 `content-english/` 下使用同一相对路径。未译页通过英文 Hugo 内容适配器读取中文原稿，保留英文导航并排除收录。Markdown 中普通 Home 内链随当前语言跳转；需要始终打开中文时，在链接上写 `?lang=zh-cn`。界面英文对照表位于 `data/ui_en.json`。
 
-中文与英文留言共享中文页面路径。搜索索引以中文 slug 合并两种语言的实际内容，英文界面使用译文标题、简介和链接。修改索引后用已授权的 `just push-index` 刷新 Home 分区。翻译与复核流程见 homesite skill。
+中文与英文留言共享中文页面路径。搜索索引以中文 slug 合并两种语言的实际内容，英文界面使用译文标题、简介和链接。修改索引后用已授权的 `just push-index` 刷新 Home 分区。翻译与复核流程见 mysite 的 homesite 工作流。
 
 ### VIP 永久链接
 
